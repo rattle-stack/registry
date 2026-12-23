@@ -1,0 +1,69 @@
+{
+  "schema": "rattlestack-core/1",
+  "module": "rattlestack_core",
+  "version": "0.2.0",
+  "url": "https://github.com/rattle-stack/core/releases/download/v0.2.0/rattlestack-core-0.2.0.zip",
+  "strip_prefix": "rattlestack-core-0.2.0",
+  "sha256": "6046e01d4efeeabf5bd38f8178f42a146f124529d7e615aabcec6f14aa5064d1",
+  "libraries": {
+    "ascii": {
+      "crate": "stack_ascii",
+      "label": "@rattlestack_core//ascii:stack_ascii",
+      "uses": []
+    },
+    "binary": {
+      "crate": "stack_binary",
+      "label": "@rattlestack_core//binary:stack_binary",
+      "uses": [
+        "bytes"
+      ]
+    },
+    "bytes": {
+      "crate": "stack_bytes",
+      "label": "@rattlestack_core//bytes:stack_bytes",
+      "uses": []
+    },
+    "linear": {
+      "crate": "stack_linear",
+      "label": "@rattlestack_core//linear:stack_linear",
+      "uses": [
+        "math"
+      ]
+    },
+    "math": {
+      "crate": "stack_math",
+      "label": "@rattlestack_core//math:stack_math",
+      "uses": []
+    },
+    "spans": {
+      "crate": "stack_spans",
+      "label": "@rattlestack_core//spans:stack_spans",
+      "uses": []
+    }
+  },
+  "files": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "MODULE.bazel": "06cb3262fccb00128a3b48d21a76f783c25ee30b6c4cc279ea5e903916ce1bcb",
+    "NOTICE": "e442c0d9613bd65ff2f9624d6aa446f640e1417386aaa0d9ca88e5b0d96dc866",
+    "ascii/BUILD.bazel": "159361d62ca8d3d3033b55f890e34b4463955c190fcbdaa78becf8da8dac79fc",
+    "ascii/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "ascii/src/lib.rt": "a1c4587594c7020838de4aea974ac4d378947a52183857e04cba53584a264016",
+    "binary/BUILD.bazel": "8f84c73a15a3ff4a14ae1061507a95491650ca2962ee171bccde96422c98c61a",
+    "binary/proofs/Lib.antt": "179313712617ba3a81a42a02f1c12bc73be2ba906c9281f443ba0fc891591d00",
+    "binary/src/lib.rt": "d10862bb3b21e63de71db1d1cc1e79d852e797a842c52245743934d9c3dd8cf9",
+    "bytes/BUILD.bazel": "8e1ba2d867952c3d08ee298d2c9de7b868a68b0190967e73161a49872ef8921a",
+    "bytes/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "bytes/src/lib.rt": "d0bc8cb3b8bd8d4888e282f53b29c5c7a622daa60c956061bc003e1db621d8c4",
+    "linear/BUILD.bazel": "a8c99fd20b4e9cd39c4fd101b122ef39eb0e613d9fc4ea45efadc23fdd02bcd6",
+    "linear/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "linear/specs/Lib.antt": "cfdffc4c65d71e49b9545ed5040c5bf618f6e05f1697a59f8c2e8ac1c1b09e1d",
+    "linear/src/lib.rt": "f58c0152bd4f2e310a0dc4271255027dc750e8ffe9b3b9e621740fceb4649fde",
+    "math/BUILD.bazel": "2d7b53568f8d99dad02ac6e578ec444172d8a16442cc5fc1819e6c4ade208913",
+    "math/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "math/specs/Lib.antt": "b12feee2ce63908746ab1068f02541fe9ff2b9a79080da97198f580e51f25987",
+    "math/src/lib.rt": "4caa592c1f19c107d9288b67f3c2765884754d910dc430a0ca9a34ee6c034882",
+    "spans/BUILD.bazel": "be50dc501e67ed3a5f214256a35ee50091165773bd6145e0209711cea288ebfa",
+    "spans/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "spans/src/lib.rt": "a87cd412be6d5408519462780c86e850006604f28dab67b9836e19b4d9c06b28"
+  }
+}

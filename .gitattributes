@@ -1,0 +1,8 @@
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.png binary
+# Registry pins cover these files byte for byte. Checkout must not convert them.
+packages/**/MODULE.bazel -text
+packages/**/catalog.json -text

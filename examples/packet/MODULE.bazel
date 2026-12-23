@@ -1,0 +1,5 @@
+module(name = "packet_comparison")
+
+bazel_dep(name = "rattle")
+bazel_dep(name = "rattlestack_core", version = "0.2.0")
+bazel_dep(name = "sample_data", version = "1.0.0")

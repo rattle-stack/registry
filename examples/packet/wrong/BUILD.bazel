@@ -1,0 +1,9 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "wrong",
+    deps = [
+        "@rattlestack_core//bytes:stack_bytes",
+        "@sample_data//codec/wire:packet_reader",
+    ],
+)

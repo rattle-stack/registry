@@ -1,0 +1,23 @@
+name: Verify the public registry from a clean project
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: rattle-tools/setup-rattle@04c1b83591a5d5435658aaa8b92043b7b97a53cb
+        with:
+          version: '0.1.0'
+          sha256: 94dc2f19f27feeee0e90350d67dbfc0f532b18d9d28e5c50a3641145bb983963
+          cache: 'false'
+      - name: Compare two independent packet readers and reject a reversed field
+        run: |
+          python3 -B scripts/build.py --output public
+          bash examples/packet/check.sh

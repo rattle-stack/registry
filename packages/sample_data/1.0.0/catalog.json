@@ -1,0 +1,33 @@
+{
+  "files": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "MODULE.bazel": "5a71c77a7f42ab075d25c3a980c759d910d06c12a7e2a4d0ea8c22c04847053f",
+    "NOTICE": "fed56185023a57dcee80bf6127772d4a72eadfcb49f6060a2b4107275e5508e1",
+    "codec/text/BUILD.bazel": "ed0cc4e3ec7cbd20105d4ce09cce9b22adc32765558f46002c73962221cc336b",
+    "codec/text/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "codec/text/src/lib.rt": "4335089c4d0d5c216ee6226376d94acf8e07b6bd5916038c66cc4299ba5d0d07",
+    "codec/wire/BUILD.bazel": "725bcf596031a9dc7057d5a1052003128c5c7d0594866de06d8ac15ddd522085",
+    "codec/wire/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "codec/wire/src/lib.rt": "8ed307c7a85054e4d60a73071c92b2ca904ef51dd6c8824e76cba052b02f46c0"
+  },
+  "libraries": {
+    "text": {
+      "crate": "text_reader",
+      "label": "@sample_data//codec/text:text_reader",
+      "symbol": "read_digit",
+      "uses": []
+    },
+    "wire": {
+      "crate": "packet_reader",
+      "label": "@sample_data//codec/wire:packet_reader",
+      "symbol": "read_u24_be",
+      "uses": []
+    }
+  },
+  "module": "sample_data",
+  "schema": "rattle-catalog/1",
+  "sha256": "03d079a2c1ff86db5e1de4387e00560525e1535aad26a8adb8a56fa5d7cc87a6",
+  "strip_prefix": "sample_data-1.0.0",
+  "url": "https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.3.0/sample_data-1.0.0.zip",
+  "version": "1.0.0"
+}

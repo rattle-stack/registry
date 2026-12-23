@@ -1,0 +1,36 @@
+{
+  "author": "RattleStack",
+  "author_url": "https://github.com/rattle-stack",
+  "license": "Apache-2.0",
+  "source": "https://github.com/rattle-stack/tools",
+  "short": "sample",
+  "kind": "example",
+  "evidence": {
+    "label": "Release checked",
+    "url": "https://github.com/rattle-stack/tools/actions/runs/51150401353",
+    "scope": "The release job tested these sample files, catalog checks and a consumer of the wire reader. This is a publishing example maintained by RattleStack."
+  },
+  "libraries": {
+    "wire": {
+      "summary": "Decode a 24-bit big-endian length. Try packaging two libraries and using only the packet reader.",
+      "tags": [
+        "example",
+        "network",
+        "packets"
+      ],
+      "usage": "use packet_reader::read_u24_be;\nlet length = read_u24_be(0x00, 0x01, 0x02);",
+      "docs": "https://github.com/rattle-stack/tools/tree/rattle-init-v0.3.0/init/examples/sample_data"
+    },
+    "text": {
+      "summary": "Read one ASCII digit and distinguish a valid zero from an invalid character.",
+      "tags": [
+        "example",
+        "text",
+        "ascii",
+        "parsing"
+      ],
+      "usage": "use text_reader::read_digit;\nlet (value, valid) = read_digit(48);",
+      "docs": "https://github.com/rattle-stack/tools/tree/rattle-init-v0.3.0/init/examples/sample_data"
+    }
+  }
+}

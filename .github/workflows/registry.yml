@@ -1,0 +1,64 @@
+name: Check and publish the registry
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Validate submissions and assemble the public files
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -eu
+          args=()
+          if [[ -n "$BASE" && "$BASE" != 0000000000000000000000000000000000000000 ]]; then
+            args+=(--base "$BASE")
+          fi
+          python3 -B scripts/build.py --output public "${args[@]}"
+          python3 -B -m unittest discover -s tests -v
+          REGISTRY_INDEX=public/index.json node --test site/_tests/*.test.mjs
+      - name: Check released files against the submitted catalogs
+        if: github.event_name != 'pull_request'
+        run: python3 -B scripts/check_releases.py
+      - name: Use the base branch's checker for submissions
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base-review
+          persist-credentials: false
+      - name: Compare proposed metadata with the upstream files as data
+        if: github.event_name == 'pull_request'
+        run: python3 -B base-review/scripts/check_releases.py --root "$GITHUB_WORKSPACE"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: public
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency: pages
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346

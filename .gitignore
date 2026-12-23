@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+/site/index.json
+/public/
+/dist/
+/site/_previews/
+/.venv/

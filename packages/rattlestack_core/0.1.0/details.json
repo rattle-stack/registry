@@ -1,0 +1,68 @@
+{
+  "author": "RattleStack",
+  "author_url": "https://github.com/rattle-stack",
+  "license": "Apache-2.0",
+  "source": "https://github.com/rattle-stack/core",
+  "short": "core",
+  "kind": "library",
+  "evidence": {
+    "label": "Proof build passed",
+    "url": "https://github.com/rattle-stack/core/actions/runs/51341409793",
+    "scope": "All five Core targets and a separate client built on Linux. The proof checks cover the declared contracts. Numerical samples are separate tests."
+  },
+  "libraries": {
+    "binary": {
+      "summary": "Read 16-bit words from byte slices in either byte order. A short read leaves the cursor unchanged.",
+      "tags": [
+        "networking",
+        "protocols",
+        "parsing",
+        "endianness"
+      ],
+      "usage": "use stack_binary::read_u16_be;\nlet packet = [0x12u8, 0x34];\nlet (next, value, ok) = read_u16_be(&packet, 0);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.1.0/binary"
+    },
+    "bytes": {
+      "summary": "Encode and decode unsigned 16-bit words from individual bytes in wire order.",
+      "tags": [
+        "encoding",
+        "protocols",
+        "network"
+      ],
+      "usage": "use stack_bytes::read_be;\nlet port = read_be(0x01, 0xbb);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.1.0/bytes"
+    },
+    "linear": {
+      "summary": "Dot products, cross products, lengths and normalization for 2D and 3D vectors.",
+      "tags": [
+        "geometry",
+        "vectors",
+        "math",
+        "graphics"
+      ],
+      "usage": "use stack_linear::normalize2_f32;\nlet point = (f32::from_bits(0x40400000), f32::from_bits(0x40800000));\nlet direction = normalize2_f32(point); // (3, 4) / 5",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.1.0/linear"
+    },
+    "math": {
+      "summary": "Compute reciprocal square roots with IEEE edge cases or try the two-step f32 approximation.",
+      "tags": [
+        "numerics",
+        "floats",
+        "inverse-sqrt",
+        "math"
+      ],
+      "usage": "use stack_math::rsqrt_f32;\nlet four = f32::from_bits(0x40800000);\nlet half = rsqrt_f32(four);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.1.0/math"
+    },
+    "spans": {
+      "summary": "Take a complete byte range, clip it to bounds or keep the original cursor on short input.",
+      "tags": [
+        "buffers",
+        "ranges",
+        "parsing"
+      ],
+      "usage": "use stack_spans::take_exact;\nlet (next, consumed) = take_exact(0, 4, 8);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.1.0/spans"
+    }
+  }
+}

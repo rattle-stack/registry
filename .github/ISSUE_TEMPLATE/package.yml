@@ -1,0 +1,40 @@
+name: List a package
+description: Share your upstream release, its purpose and evidence for review.
+title: "Package request — "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: upstream
+    attributes:
+      label: Original source repository
+      placeholder: https://github.com/owner/repository
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Who maintains it and what is your role?
+      description: Link the author or team we should credit.
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: Published release or commit
+      description: Link the original version, license and artifact if available.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What does this solve?
+      description: Include the smallest working example and its expected result.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: What has been tested?
+      description: Link a clean build, test, or proof run. Mention gaps and dependencies. Keep credentials and private code out of the issue.
+    validations:
+      required: true

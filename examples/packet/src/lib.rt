@@ -1,0 +1,14 @@
+//! Compare two independent ways of decoding the same three bytes.
+use packet_reader::read_u24_be;
+use stack_bytes::read_be;
+
+#[total]
+pub fn decode_both(high: u8, middle: u8, low: u8) -> (u32, u32)
+    ensures agree { result.0 ≡ result.1 }
+    ensures fits { result.0 < 16777216 }
+{
+    let direct = read_u24_be(high, middle, low);
+    let prefix = read_be(high, middle);
+    let assembled = (prefix as u32) * 256 + (low as u32);
+    (direct, assembled)
+}
