@@ -100,6 +100,7 @@ def _page(root: str, path: str, title: str, summary: str, content: str,
       <p>RattleStack is a community project independent of Anthropic.</p>
       <nav aria-label="Resources">
         <a href="{root}">Search packages</a>
+        <a href="{REPOSITORY}/discussions">Community</a>
         <a href="{root}index.json">Index JSON</a>
         <a href="{REPOSITORY}/issues">Report an issue</a>
       </nav>

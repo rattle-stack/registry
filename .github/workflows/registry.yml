@@ -32,6 +32,12 @@ jobs:
       - name: Check released files against the submitted catalogs
         if: github.event_name != 'pull_request'
         run: python3 -B scripts/check_releases.py
+      - name: Verify public selectors against the pinned CLI without running package code
+        run: |
+          python3 -m venv "$RUNNER_TEMP/cli"
+          source "$RUNNER_TEMP/cli/bin/activate"
+          python -m pip --isolated --disable-pip-version-check install --no-deps --only-binary=:all: --require-hashes -r client-requirements.txt
+          python -B scripts/check_client.py public/index.json
       - name: Use the base branch's checker for submissions
         if: github.event_name == 'pull_request'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1

@@ -3,8 +3,9 @@
 # RattleStack Registry
 
 [![Check and publish](https://github.com/rattle-stack/registry/actions/workflows/registry.yml/badge.svg)](https://github.com/rattle-stack/registry/actions/workflows/registry.yml)
+[![Live install and proof checks](https://github.com/rattle-stack/registry/actions/workflows/consumer.yml/badge.svg)](https://github.com/rattle-stack/registry/actions/workflows/consumer.yml)
 
-[**Browse packages**](https://rattle-stack.github.io/registry/) · [Submit a library](CONTRIBUTING.md) · [Understand a check](SECURITY.md) · [Report a problem](https://github.com/rattle-stack/registry/issues)
+[**Browse packages**](https://rattle-stack.github.io/registry/) · [Submit a library](CONTRIBUTING.md) · [Community](https://github.com/rattle-stack/registry/discussions) · [Understand a check](SECURITY.md) · [Report a problem](https://github.com/rattle-stack/registry/issues)
 
 Find Rattle libraries, choose a release and see who maintains it. The registry publishes metadata. **Downloads come directly from each author's GitHub release.** Every library page shows its source, dependencies, license, release digest and the scope of available checks.
 
@@ -26,6 +27,8 @@ rattle-stack check --dry-run
 The packet reader depends on the byte library. The other Core targets stay outside the build. The last command previews what a Linux build would run. See the [CLI guide](https://github.com/rattle-stack/tools/blob/main/init/REGISTRY.md) or [compare two independent packet readers](examples/packet/) in a real Rattle program.
 
 ## Search offline
+
+For a complete walkthrough, get the [offline starter kit](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.4.0/RattleStack-Starter-0.4.0.zip) and [its checksum](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.4.0/RattleStack-Starter-0.4.0.zip.sha256). It includes the released Python packages, a working two-module example and the VS Code extension.
 
 Download the [index snapshot](https://rattle-stack.github.io/registry/registry-snapshot.zip) and its [checksum](https://rattle-stack.github.io/registry/registry-snapshot.zip.sha256). Check the digest before unpacking it. From the directory where you unpacked it, run the following.
 
