@@ -17,7 +17,8 @@
         "networking",
         "protocols",
         "parsing",
-        "endianness"
+        "endianness",
+        "packet"
       ],
       "usage": "use stack_binary::read_u16_be;\nlet packet = [0x12u8, 0x34];\nlet (next, value, ok) = read_u16_be(&packet, 0);",
       "docs": "https://github.com/rattle-stack/core/tree/v0.1.0/binary"
@@ -27,7 +28,8 @@
       "tags": [
         "encoding",
         "protocols",
-        "network"
+        "network",
+        "packet"
       ],
       "usage": "use stack_bytes::read_be;\nlet port = read_be(0x01, 0xbb);",
       "docs": "https://github.com/rattle-stack/core/tree/v0.1.0/bytes"
