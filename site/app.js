@@ -212,14 +212,14 @@ function permalink(id) {
   return [copyButton(fallback, "package link", true), fallback];
 }
 
-function readmeBadge(id) {
+function readmeBadge(id, releaseVersion) {
   const url = publicDirectory + "packages/" + encodeURIComponent(id) + "/";
   const markup = code("[![" + id + " on RattleStack](" + url + "badge.svg)](" + url + ")");
   markup.hidden = true;
   return el("section", { class: "artifact badge" },
     div("section-title", heading("README badge"), copyButton(markup, "README badge Markdown")),
     el("img", { src: new URL("./packages/" + encodeURIComponent(id) + "/badge.svg", import.meta.url).href,
-      alt: id + " version on RattleStack" }),
+      alt: id + " version " + releaseVersion + " on RattleStack" }),
     paragraph("Copy the Markdown for a badge that links to this listing."), markup);
 }
 
@@ -296,7 +296,7 @@ function details(item) {
         div("links", outside(item.docs, "Documentation", "button"), outside(item.source, "Source code", "plain-button")),
         snippet("Install", item.install, sameCommand ? notes : item.install_note),
         sameCommand ? null : snippet("Usage", item.usage, item.usage_note), relationships(item)),
-      el("aside", { "aria-label": "Package information" }, release(item), evidence(item), artifact(item), moduleCatalog(item), readmeBadge(item.id)))];
+      el("aside", { "aria-label": "Package information" }, release(item), evidence(item), artifact(item), moduleCatalog(item), readmeBadge(item.id, item.version)))];
 }
 
 function guide(title, summary, ...sections) {
@@ -416,7 +416,7 @@ document.querySelector(".skip").addEventListener("click", event => {
 // without fetching a second copy of the index or changing the canonical URL.
 if (main.dataset.packageId) {
   main.querySelector(".package-actions").append(...permalink(main.dataset.packageId));
-  main.querySelector("aside").append(readmeBadge(main.dataset.packageId));
+  main.querySelector("aside").append(readmeBadge(main.dataset.packageId, main.dataset.packageVersion));
   for (const section of main.querySelectorAll("[data-copy]")) {
     section.querySelector(".section-title").append(copyButton(section.querySelector("code"), section.dataset.copy));
   }

@@ -78,6 +78,7 @@ class ShareTests(unittest.TestCase):
             self.assertIn("./" + item["id"] + "/", directory.hrefs)
             expected.append(BASE + prefix)
             page = Page(files[prefix + "index.html"])
+            self.assertEqual(page.all("main")[0]["data-package-version"], item["version"])
             self.assertEqual(page.links("canonical"), [BASE + prefix])
             self.assertEqual(page.meta["og:url"], BASE + prefix)
             self.assertEqual(page.meta["author"], item["author"])

@@ -49,3 +49,7 @@ The last command fetches a release ZIP without executing it. For a pre-merge rev
 ## Corrections and withdrawals
 
 Fix wording in `details.json` without moving the author or changing the archive. Publish a new version for changed code. For a compromised or broken version, open a report with the package ID or use the [security guide](SECURITY.md) for sensitive details. An entry in `withdrawn.json` maps `module@version` to a plain-language reason. It prevents new selections while preserving historical metadata. Existing users can run `rattle-stack audit` to find affected pins.
+
+## Share a listing
+
+After merge, use **Copy link** on the package page for a stable URL. The **README badge** section offers optional Markdown for your own repository. It displays the listed version and links back to the package page. Your name, original release, source and documentation stay visible there.

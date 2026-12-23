@@ -48,7 +48,7 @@ def _page(root: str, path: str, title: str, summary: str, content: str,
         credit = f"""<meta name="author" content="{escape(item['author'])}">
   <link rel="author" href="{_url(item['author_url'])}">
   <link rel="related" href="{release}" title="{label}">"""
-        marker = f' data-package-id="{item["id"]}"'
+        marker = f' data-package-id="{item["id"]}" data-package-version="{escape(item["version"])}"'
         script = f'<script type="module" src="{root}app.js"></script>'
     return f"""<!doctype html>
 <html lang="en">
