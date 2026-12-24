@@ -9,6 +9,7 @@ BASE = "https://rattle-stack.github.io/registry/"
 IMAGE = BASE + "assets/rattlestack.png"
 REPOSITORY = "https://github.com/rattle-stack/registry"
 ROADMAP = "https://github.com/rattle-stack/core/issues/9"
+GUIDES = "https://rattle-stack.github.io/guides/"
 KINDS = {"library": "Library export", "example": "Example export", "tool": "Tool"}
 
 
@@ -101,6 +102,7 @@ def _page(root: str, path: str, title: str, summary: str, content: str,
       <p>RattleStack is a community project independent of Anthropic.</p>
       <nav aria-label="Resources">
         <a href="{root}">Search packages</a>
+        <a href="{GUIDES}">Guides</a>
         <a href="{REPOSITORY}/discussions">Community</a>
         <a href="{ROADMAP}">Roadmap</a>
         <a href="{root}index.json">Index JSON</a>
@@ -341,7 +343,8 @@ def _guide(packages: dict[str, dict]) -> bytes:
     lines = [INTRO, "",
              f"- [Every listing with its install and usage text]({BASE}llms-full.txt)",
              f"- [The same listings as JSON]({BASE}index.json)",
-             f"- [The same listings as a web page]({BASE}packages/)", ""]
+             f"- [The same listings as a web page]({BASE}packages/)",
+             f"- [Short guides for adding a dependency, parsing a packet, checking proofs and working with agents]({GUIDES})", ""]
     lines += _steps(packages)
     for title, chosen in _groups(packages):
         lines += [f"## {title}", ""]

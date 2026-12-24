@@ -16,7 +16,7 @@ Find Rattle libraries, choose a release and see who maintains it. The registry p
 In a Python 3.11+ virtual environment, try a packet reader without installing a compiler.
 
 ```sh
-python3 -m pip install "rattle-init==0.5.0"
+python3 -m pip install "rattle-init==0.6.0"
 rattle-stack search packet
 rattle-stack show core-binary
 rattle-stack new packets --with core-binary@0.3.0
@@ -36,9 +36,9 @@ With the installer above, one command replays a game that pays a reward twice.
 rattle-stack demo
 ```
 
-It reads four recorded moves from two versions of [Mothlight Vault](https://github.com/rattle-stack/tools/blob/rattle-init-v0.5.0/init/MACHINE.md) and shows the shortest replay of the second payment. Compare the recorded turns with the intended rules, then inspect the generated Rattle model. The check covers those turns and rules. No game code, compiler or model runs.
+It reads four recorded moves from two versions of [Mothlight Vault](https://github.com/rattle-stack/tools/blob/rattle-init-v0.6.0/init/MACHINE.md) and shows the shortest replay of the second payment. Compare the recorded turns with the intended rules, then inspect the generated Rattle model. The check covers those turns and rules. No game code, compiler or model runs.
 
-To let a coding assistant read a project you have chosen, see the [MCP guide](https://github.com/rattle-stack/tools/blob/rattle-init-v0.5.0/init/MCP.md). It offers ten read-only tools over stdio after `python3 -m pip install "rattle-init[mcp]==0.5.0"`.
+To let a coding assistant read a project you have chosen, see the [MCP guide](https://github.com/rattle-stack/tools/blob/rattle-init-v0.6.0/init/MCP.md). It offers ten read-only tools over stdio after `python3 -m pip install "rattle-init[mcp]==0.6.0"`.
 
 ## Search offline
 

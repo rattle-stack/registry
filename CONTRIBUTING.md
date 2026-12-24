@@ -6,12 +6,12 @@ If people can use your library, we want to help them find it. You keep the sourc
 
 ## Prepare a reusable library
 
-1. Start from the [package manifest example](https://github.com/rattle-stack/tools/blob/rattle-init-v0.5.0/init/examples/sample_data/rattle-package.json) and [author guide](https://github.com/rattle-stack/tools/blob/rattle-init-v0.5.0/init/PUBLISH.md). Include only the intended sources, build files, proofs, license and applicable notices.
+1. Start from the [package manifest example](https://github.com/rattle-stack/tools/blob/rattle-init-v0.6.0/init/examples/sample_data/rattle-package.json) and [author guide](https://github.com/rattle-stack/tools/blob/rattle-init-v0.6.0/init/PUBLISH.md). Include only the intended sources, build files, proofs, license and applicable notices.
 2. Use the literal module name and version from your manifest in `MODULE.bazel`. The first registry format accepts modules that depend only on Rattle itself. Several exports from the same module can depend on each other. Projects can combine multiple independently published modules.
 3. From the library root in a Python 3.11+ virtual environment, replace the example repository, author, prefix and license below with your own.
 
 ```sh
-python3 -m pip install "rattle-init==0.5.0"
+python3 -m pip install "rattle-init==0.6.0"
 rattle-stack prepare rattle-package.json \
   --source https://github.com/OWNER/REPOSITORY \
   --author "Your team" --license Apache-2.0 --prefix packets --dry-run

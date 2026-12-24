@@ -200,6 +200,7 @@ class ShareTests(unittest.TestCase):
             self.assertIn("common --registry=" + BASE.rstrip("/") + "\n", guide)
         rows = [line for line in short.splitlines() if line.startswith("- [") and "/packages/" in line]
         self.assertEqual(len(rows), len(index["packages"]) + 1)
+        self.assertIn("https://rattle-stack.github.io/guides/", short)
         for item in index["packages"]:
             page = BASE + "packages/" + item["id"] + "/"
             self.assertEqual(short.count(f"- [{item['id']}]({page}): "), 1)
