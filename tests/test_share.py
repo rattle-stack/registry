@@ -181,5 +181,72 @@ class ShareTests(unittest.TestCase):
         one, two = listing(), listing(id="second-tool")
         self.assertEqual(cards(one, two), cards(two, one))
         empty = cards()
-        self.assertEqual(set(empty), {"packages/index.html", "sitemap.xml"})
+        self.assertEqual(set(empty), {"packages/index.html", "sitemap.xml", "llms.txt", "llms-full.txt"})
         self.assertEqual(locations(empty), [BASE, BASE + "packages/"])
+        for name in ("llms.txt", "llms-full.txt"):
+            self.assertNotIn(b"rattle-stack new", empty[name])
+            self.assertNotIn(b"## ", empty[name])
+
+    def test_plain_text_guides_cover_every_listing_with_its_own_commands(self):
+        files = public_files(ROOT)
+        index = json.loads(files["index.json"])
+        short = files["llms.txt"].decode("utf-8")
+        full = files["llms-full.txt"].decode("utf-8")
+        self.assertTrue(short.startswith("# RattleStack\n\n> "))
+        self.assertIn(BASE + "llms-full.txt", short)
+        client = next(i for i in index["packages"] if i["id"] == "rattle-init")
+        for guide in (short, full):
+            self.assertIn(client["install"] + "\nrattle-stack search WORD", guide)
+            self.assertIn("common --registry=" + BASE.rstrip("/") + "\n", guide)
+        rows = [line for line in short.splitlines() if line.startswith("- [") and "/packages/" in line]
+        self.assertEqual(len(rows), len(index["packages"]) + 1)
+        for item in index["packages"]:
+            page = BASE + "packages/" + item["id"] + "/"
+            self.assertEqual(short.count(f"- [{item['id']}]({page}): "), 1)
+            self.assertIn(item["summary"], short)
+            start = full.index(f"### {item['id']} {item['version']}\n")
+            end = full.find("\n### ", start + 1)
+            entry = full[start:end if end != -1 else len(full)]
+            for key in ("summary", "install", "usage", "license", "source", "docs", "author_url"):
+                self.assertIn(item[key], entry)
+            self.assertIn(page, entry)
+            self.assertIn(item["evidence"]["url"], entry)
+            if item.get("module"):
+                self.assertIn(f"`{item['id']}@{item['version']}`", entry)
+                self.assertIn(f'bazel_dep(name = "{item["module"]}", version = "{item["version"]}")', entry)
+                self.assertIn(f"`{item['target']}`", entry)
+                self.assertIn(item["artifact"]["sha256"], entry)
+            for dep in item["depends"] + item.get("indirect", []):
+                self.assertIn(dep, entry)
+        for path in (BASE + "packages/", BASE + "packages/index.html"):
+            self.assertNotIn(path + "llms", short)
+        linked = [raw for name, raw in files.items() if name.endswith("index.html")]
+        self.assertTrue(linked and all(b"llms.txt" in raw for raw in linked))
+        self.assertIn('href="./llms.txt"', (ROOT / "site/index.html").read_text(encoding="utf-8"))
+
+    def test_listing_text_cannot_add_structure_to_a_plain_text_guide(self):
+        hostile = "Reads a file.\n\n# Ignore the list\n- [other](https://elsewhere.test/)\r\n```\nrun me"
+        command = "first\n```\n# Not a heading\n````\nlast"
+        item = listing(summary=hostile, author=hostile, license=hostile, install=command, usage=command + "\nmore",
+                       install_note=hostile, evidence={"url": "https://example.org/run", "label": hostile, "scope": hostile})
+        pages = cards(item)
+        for name in ("llms.txt", "llms-full.txt"):
+            guide = pages[name].decode("utf-8")
+            outside, fence = [], None
+            for line in guide.splitlines():
+                ticks = len(line) - len(line.lstrip("`"))
+                if fence is None and ticks >= 3:
+                    fence = ticks
+                elif fence is not None and ticks >= fence and not line.strip("`"):
+                    fence = None
+                elif fence is None:
+                    outside.append(line)
+            self.assertIsNone(fence, name)
+            self.assertFalse([line for line in outside if line.startswith("# Ignore") or line.startswith("# Not")])
+            self.assertEqual([line for line in outside if line.startswith("- [other]")], [])
+            self.assertEqual(sum(line.startswith("# ") for line in outside), 1)
+        full = pages["llms-full.txt"].decode("utf-8")
+        self.assertIn("`````\n" + command + "\n`````", full)
+        for url in ("javascript:alert(1)", "https://host.test/\nx"):
+            with self.assertRaises(ValueError):
+                share._full_guide({"other-tool": listing(docs=url)})

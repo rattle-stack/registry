@@ -76,6 +76,8 @@ Each release lives in `packages/MODULE/VERSION/`. Its three files describe the o
 
 Copy the full selector from a library row to pin the exact version. Direct dependencies are the targets the author lists. Indirect dependencies are the additional targets those imports need. The reverse links show other exports in the same release that use this one.
 
+Coding agents can read the whole directory as plain text in [llms.txt](https://rattle-stack.github.io/registry/llms.txt), or with every install and usage snippet in [llms-full.txt](https://rattle-stack.github.io/registry/llms-full.txt).
+
 [Contributing](CONTRIBUTING.md) explains publishing, corrections and withdrawals. The [review guide](MAINTAINERS.md) explains what maintainers check and how to help. Read the [design notes](DESIGN.md) for how both installation paths work, what gets pinned and what remains outside this release.
 
 ## Build a local copy

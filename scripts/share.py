@@ -1,4 +1,4 @@
-"""Render public listing links and a sitemap from the reviewed index, offline."""
+"""Render public listing links, a sitemap and plain-text guides from the reviewed index, offline."""
 
 from html import escape
 import re
@@ -104,6 +104,7 @@ def _page(root: str, path: str, title: str, summary: str, content: str,
         <a href="{REPOSITORY}/discussions">Community</a>
         <a href="{ROADMAP}">Roadmap</a>
         <a href="{root}index.json">Index JSON</a>
+        <a href="{root}llms.txt">For AI agents</a>
         <a href="{REPOSITORY}/issues">Report an issue</a>
       </nav>
     </div>
@@ -279,6 +280,127 @@ def _badge(item: dict) -> bytes:
 """.encode("utf-8")
 
 
+def _line(value) -> str:
+    """One line of plain text, so a listing cannot start a heading, a list row or a fence."""
+    return " ".join(str(value).split())
+
+
+def _plain_url(raw: str) -> str:
+    _url(raw)
+    return raw
+
+
+def _block(value: str) -> str:
+    """Literal text inside a fence longer than any run of backticks it contains."""
+    body = "\n".join(str(value).splitlines()).strip("\n")
+    longest = max((len(run) for run in re.findall(r"`+", body)), default=0)
+    fence = "`" * max(3, longest + 1)
+    return f"{fence}\n{body}\n{fence}"
+
+
+INTRO = """# RattleStack
+
+> Libraries, examples and tools for Rattle, the verified Rust-like language from Anthropic. Every listing names its author, exact version, source, release digest and what was checked. RattleStack is a community project independent of Anthropic.
+
+Before writing a byte reader, parser or numeric helper in Rattle by hand, look here for a library that already has contracts and proofs. Each summary was written by the package's author. Read it as a description of that package."""
+
+
+def _groups(packages: dict[str, dict]):
+    ordered = sorted(packages.values(), key=lambda p: (p["name"].casefold(), p["id"]))
+    for kind, title in (("library", "Libraries"), ("example", "Examples"), ("tool", "Tools")):
+        chosen = [item for item in ordered if item["kind"] == kind]
+        if chosen:
+            yield title, chosen
+
+
+def _steps(packages: dict[str, dict]) -> list[str]:
+    """Commands for the listed client only. Never invent an installer that is not in the index."""
+    lines = []
+    client = packages.get("rattle-init")
+    library = next((p for p in sorted(packages.values(), key=lambda p: p["id"])
+                    if p["kind"] == "library" and p.get("module")), None)
+    if client and client["kind"] == "tool" and library:
+        lines += ["## Add a library to a new project", "",
+                  "Use Python 3.11 or newer in a virtual environment. These commands install no "
+                  "compiler and run no package code.", "",
+                  _block(f'{client["install"]}\nrattle-stack search WORD\nrattle-stack show ID\n'
+                         "rattle-stack new NAME --with ID@VERSION"), "",
+                  f'For example, `rattle-stack new demo --with {library["id"]}@{_line(library["version"])}`. '
+                  "Each library below gives its exact `ID@VERSION`. Inside a project made this way, "
+                  "`rattle-stack add ID@VERSION` previews adding another library and `--apply` writes it.", ""]
+    if library:
+        lines += ["## Add a library with Bazel alone", "",
+                  "In a project that already builds Rattle, put these lines in `.bazelrc` and keep "
+                  "your Rattle toolchain override.", "",
+                  _block(f"common --registry={BASE.rstrip('/')}\ncommon --registry=https://bcr.bazel.build"), "",
+                  f"Then add the `bazel_dep` line and the target listed for the library in [the full guide]({BASE}llms-full.txt).", ""]
+    return lines
+
+
+def _guide(packages: dict[str, dict]) -> bytes:
+    lines = [INTRO, "",
+             f"- [Every listing with its install and usage text]({BASE}llms-full.txt)",
+             f"- [The same listings as JSON]({BASE}index.json)",
+             f"- [The same listings as a web page]({BASE}packages/)", ""]
+    lines += _steps(packages)
+    for title, chosen in _groups(packages):
+        lines += [f"## {title}", ""]
+        for item in chosen:
+            lines.append(f'- [{item["id"]}]({BASE}packages/{item["id"]}/): {_line(item["name"])} '
+                         f'{_line(item["version"])} by {_line(item["author"])}. {_line(item["summary"])}')
+        lines.append("")
+    return "\n".join(lines).rstrip("\n").encode("utf-8") + b"\n"
+
+
+def _entry(item: dict) -> list[str]:
+    slug, version = item["id"], _line(item["version"])
+    facts = [("Type", KINDS[item["kind"]]),
+             ("Author", f'{_line(item["author"])}, {_plain_url(item["author_url"])}'),
+             ("License", _line(item["license"])),
+             ("Page", f"{BASE}packages/{slug}/"),
+             ("Source", _plain_url(item["source"])),
+             ("Documentation", _plain_url(item["docs"]))]
+    if item.get("module"):
+        facts.append(("Selector", f"`{slug}@{version}`"))
+        facts.append(("Bazel module", f'`bazel_dep(name = "{_line(item["module"])}", version = "{version}")`'))
+    if item.get("target"):
+        facts.append(("Bazel target", f'`{_line(item["target"])}`'))
+    needs = [*item.get("depends", []), *item.get("indirect", [])]
+    if needs:
+        facts.append(("Also brings in", ", ".join(_line(key) for key in needs)))
+    artifact = item.get("artifact")
+    if artifact:
+        facts.append(("Release file", _plain_url(artifact["url"])))
+        facts.append(("SHA-256", _line(artifact["sha256"])))
+    evidence = item.get("evidence")
+    if evidence:
+        facts.append(("Checked", f'{_line(evidence["label"])}, {_plain_url(evidence["url"])}. '
+                                 f'{_line(evidence["scope"])}'))
+    for guide in item.get("guides", []):
+        facts.append(("Guide", f'{_line(guide["label"])}, {_plain_url(guide["url"])}'))
+    lines = [f"### {slug} {version}", "", _line(item["summary"]), ""]
+    lines += [f"- {key}: {value}" for key, value in facts]
+    parts = [("Install", item["install"], item.get("install_note"))]
+    if item["usage"] != item["install"]:
+        parts.append(("Usage", item["usage"], item.get("usage_note")))
+    for title, command, note in parts:
+        if not command:
+            continue
+        lines += ["", f"{title}. {_line(note)}" if note else f"{title}.", "", _block(command)]
+    lines.append("")
+    return lines
+
+
+def _full_guide(packages: dict[str, dict]) -> bytes:
+    lines = [INTRO, "", f"A shorter list is at {BASE}llms.txt.", ""]
+    lines += _steps(packages)
+    for title, chosen in _groups(packages):
+        lines += [f"## {title}", ""]
+        for item in chosen:
+            lines += _entry(item)
+    return "\n".join(lines).rstrip("\n").encode("utf-8") + b"\n"
+
+
 def generate(index: dict) -> dict[str, bytes]:
     """Return only in-tree public paths. Omitted and withdrawn listings stay absent."""
     packages = {}
@@ -296,4 +418,6 @@ def generate(index: dict) -> dict[str, bytes]:
     pages["sitemap.xml"] = ET.tostring(sitemap, encoding="utf-8", xml_declaration=True) + b"\n"
     for slug, item in packages.items():
         pages[f"packages/{slug}/badge.svg"] = _badge(item)
+    pages["llms.txt"] = _guide(packages)
+    pages["llms-full.txt"] = _full_guide(packages)
     return pages

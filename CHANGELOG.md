@@ -1,5 +1,9 @@
 # Registry changes
 
+## Plain-text guides for coding agents
+
+- Read every listing in [llms.txt](https://rattle-stack.github.io/registry/llms.txt), or with install and usage text in [llms-full.txt](https://rattle-stack.github.io/registry/llms-full.txt). Both are generated from the reviewed index, so they change only when a listing does.
+
 ## Initial catalog
 
 - Search by library, module, author, tag or description. Link directly to a result or filtered search.
