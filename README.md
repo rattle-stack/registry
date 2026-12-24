@@ -16,7 +16,7 @@ Find Rattle libraries, choose a release and see who maintains it. The registry p
 In a Python 3.11+ virtual environment, try a packet reader without installing a compiler.
 
 ```sh
-python3 -m pip install "rattle-init==0.4.0"
+python3 -m pip install "rattle-init==0.5.0"
 rattle-stack search packet
 rattle-stack show core-binary
 rattle-stack new packets --with core-binary@0.3.0
@@ -28,9 +28,13 @@ rattle-stack check --dry-run
 
 The packet reader depends on the byte library. The other Core targets stay outside the build. The last command previews what a Linux build would run. See the [CLI guide](https://github.com/rattle-stack/tools/blob/main/init/REGISTRY.md) or [compare two independent packet readers](examples/packet/) in a real Rattle program.
 
+## Try a game replay
+
+Use [Mothlight Vault](https://github.com/rattle-stack/tools/blob/rattle-init-v0.5.0/init/MACHINE.md) to reproduce a second reward from an empty chest. Compare the recorded turns with the intended rules, then inspect the generated Rattle model. The check covers those turns and rules.
+
 ## Search offline
 
-For a complete walkthrough, get the [offline starter kit](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.4.0/RattleStack-Starter-0.4.0.zip) and [its checksum](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.4.0/RattleStack-Starter-0.4.0.zip.sha256). It includes the released Python packages, a working two-module example and the VS Code extension.
+For the earlier 0.4.0 walkthrough, get the [offline starter kit](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.4.0/RattleStack-Starter-0.4.0.zip) and [its checksum](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.4.0/RattleStack-Starter-0.4.0.zip.sha256). It includes the released Python packages, a working two-module example and the VS Code extension.
 
 Download the [index snapshot](https://rattle-stack.github.io/registry/registry-snapshot.zip) and its [checksum](https://rattle-stack.github.io/registry/registry-snapshot.zip.sha256). Check the digest before unpacking it. From the directory where you unpacked it, run the following.
 

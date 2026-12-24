@@ -5,28 +5,54 @@
     "license": "Apache-2.0",
     "id": "rattle-init",
     "name": "rattle-init",
-    "version": "0.4.0",
+    "version": "0.5.0",
     "kind": "tool",
-    "summary": "Find and combine packages, explain dependencies, check releases or prepare your own library.",
+    "summary": "Set up a project, review upgrades and check a game replay. The optional MCP server offers ten read-only tools.",
     "tags": [
-      "scaffold",
       "cli",
+      "setup",
       "packages",
-      "lockfile"
+      "upgrade",
+      "game",
+      "state-machine",
+      "lockfile",
+      "mcp"
     ],
     "source": "https://github.com/rattle-stack/tools",
-    "docs": "https://github.com/rattle-stack/tools/tree/main/init",
-    "usage": "rattle-stack doctor\nrattle-stack search packet\nrattle-stack show core-binary",
-    "install": "python3 -m pip install \"rattle-init==0.4.0\"",
+    "docs": "https://github.com/rattle-stack/tools/tree/rattle-init-v0.5.0/init",
+    "usage": "rattle-stack demo\nrattle-stack setup packets --with frames\ncd packets\nrattle-stack why bytes\nrattle-stack check --dry-run",
+    "install": "python3 -m pip install \"rattle-init==0.5.0\"",
     "depends": [],
     "evidence": {
-      "label": "Release history",
-      "url": "https://pypi.org/project/rattle-init/0.4.0/",
-      "scope": "The release lists the distribution files and hashes. Rattle itself is installed separately."
+      "label": "Tools workflow",
+      "url": "https://github.com/rattle-stack/tools/actions/runs/51510064247",
+      "scope": "The game example compares a finite state model with recorded turns. This does not prove the Python game. Running Rattle requires a separate toolchain."
     },
     "install_note": "Use a Python 3.11+ virtual environment.",
-    "usage_note": "Search and show read the registry. Doctor checks your local setup offline.",
-    "release_url": "https://pypi.org/project/rattle-init/0.4.0/"
+    "usage_note": "The first command replays saved game outcomes. Setup needs a new directory name. The last command previews a build.",
+    "release_url": "https://pypi.org/project/rattle-init/0.5.0/",
+    "guides": [
+      {
+        "label": "Set up a project",
+        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.5.0/init/SETUP.md"
+      },
+      {
+        "label": "Check a game replay",
+        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.5.0/init/MACHINE.md"
+      },
+      {
+        "label": "Preview an upgrade",
+        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.5.0/init/PREVIEW.md"
+      },
+      {
+        "label": "Connect an MCP client",
+        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.5.0/init/MCP.md"
+      }
+    ],
+    "artifact": {
+      "url": "https://files.pythonhosted.org/packages/ac/ce/5dfbb069d9ec288be8c2f244371a928fbcf7b031f1c6e166d5acc26e41c5/rattle_init-0.5.0-py3-none-any.whl",
+      "sha256": "84b9461f4b16e76ad629dae1c8b466702337d7ad5b506cb7dc54d2f80fb064a2"
+    }
   },
   {
     "author": "RattleStack",
@@ -34,7 +60,7 @@
     "license": "Apache-2.0",
     "id": "rattle-contracts",
     "name": "rattle-contracts",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "kind": "tool",
     "summary": "Compare public signatures and find changed preconditions and guarantees before you merge.",
     "tags": [
@@ -44,18 +70,22 @@
       "cli"
     ],
     "source": "https://github.com/rattle-stack/tools",
-    "docs": "https://github.com/rattle-stack/tools/tree/main/contracts",
+    "docs": "https://github.com/rattle-stack/tools/tree/rattle-init-v0.5.0/contracts",
     "usage": "rattle-contracts diff before.rt after.rt",
-    "install": "python3 -m pip install \"rattle-contracts==0.3.0\"",
+    "install": "python3 -m pip install \"rattle-contracts==0.3.1\"",
     "depends": [],
     "evidence": {
-      "label": "Tests passed",
-      "url": "https://github.com/rattle-stack/tools/actions/runs/51152315293",
-      "scope": "The command-line test suite ran against its documented fixtures. Verifying a Rattle program requires a separate toolchain."
+      "label": "Reader release tests",
+      "url": "https://github.com/rattle-stack/tools/actions/runs/51508964885",
+      "scope": "Tests cover incomplete declarations, changed contracts and a caller that loses a guarantee."
     },
     "install_note": "Use a Python 3.11+ virtual environment.",
     "usage_note": "Pass the two revisions of the same Rattle file.",
-    "release_url": "https://pypi.org/project/rattle-contracts/0.3.0/"
+    "release_url": "https://pypi.org/project/rattle-contracts/0.3.1/",
+    "artifact": {
+      "url": "https://files.pythonhosted.org/packages/10/ee/6e92f81a88a594fd101462bae7b88a33bbf7be9e9fb3d2445b23acfa0787/rattle_contracts-0.3.1-py3-none-any.whl",
+      "sha256": "f5842253998a88ab66e135877bec74fc177488811e6a7b8ad958ad2c8cc1cb19"
+    }
   },
   {
     "author": "RattleStack",
@@ -72,7 +102,7 @@
       "cli"
     ],
     "source": "https://github.com/rattle-stack/tools",
-    "docs": "https://github.com/rattle-stack/tools/tree/main/goals",
+    "docs": "https://github.com/rattle-stack/tools/tree/rattle-init-v0.5.0/goals",
     "usage": "rattle-goals --proof-errors build.log",
     "install": "python3 -m pip install \"rattle-goals==0.3.1\"",
     "depends": [],
@@ -83,7 +113,11 @@
     },
     "install_note": "Use a Python 3.11+ virtual environment.",
     "usage_note": "Replace build.log with a compiler log from your project.",
-    "release_url": "https://pypi.org/project/rattle-goals/0.3.1/"
+    "release_url": "https://pypi.org/project/rattle-goals/0.3.1/",
+    "artifact": {
+      "url": "https://files.pythonhosted.org/packages/88/58/83c8663d335c4f9999f235ab8a2426050a59c20b9358fcf3f0bb229db2be/rattle_goals-0.3.1-py3-none-any.whl",
+      "sha256": "270fe59e0a524eb4e7340b63741d0bd8161e8f69f11fcdb1216d8d01e858b9a7"
+    }
   },
   {
     "author": "RattleStack",
@@ -91,7 +125,7 @@
     "license": "Apache-2.0",
     "id": "contract-diff",
     "name": "contract-diff",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "kind": "tool",
     "summary": "Show changed Rattle contracts on a pull request with read-only GitHub permissions.",
     "tags": [
@@ -101,22 +135,22 @@
     ],
     "source": "https://github.com/rattle-stack/contract-diff",
     "docs": "https://github.com/rattle-stack/contract-diff#add-it-to-a-pull-request",
-    "usage": "- uses: rattle-stack/contract-diff@489edd6cb63dd9bdb066de7b0a0843500caa150d",
-    "install": "- uses: rattle-stack/contract-diff@489edd6cb63dd9bdb066de7b0a0843500caa150d",
+    "usage": "- uses: rattle-stack/contract-diff@c5850fca09b2cef2aa445c16dcafe929bdb7ae56",
+    "install": "- uses: rattle-stack/contract-diff@c5850fca09b2cef2aa445c16dcafe929bdb7ae56",
     "depends": [],
     "evidence": {
-      "label": "Tests passed",
-      "url": "https://github.com/rattle-stack/contract-diff/actions/runs/51151918041",
-      "scope": "The action tests run against example pull requests. It reviews text changes and does not prove compatibility."
+      "label": "Action tests",
+      "url": "https://github.com/rattle-stack/contract-diff/actions/runs/51396036738",
+      "scope": "Checks include a truncated declaration and strict review. The action reports text changes."
     },
     "install_note": "Add this step to a GitHub Actions job after checkout. See the full workflow in the documentation.",
     "usage_note": "",
-    "release_url": "https://github.com/rattle-stack/contract-diff/releases/tag/v1.0.0"
+    "release_url": "https://github.com/rattle-stack/contract-diff/releases/tag/v1.0.1"
   },
   {
     "id": "rattle-antt",
     "name": "rattle-antt",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "author": "RattleStack",
     "author_url": "https://github.com/rattle-stack",
     "source": "https://github.com/rattle-stack/tools",
@@ -124,24 +158,26 @@
     "tags": [
       "vscode",
       "editor",
-      "snippets",
-      "syntax"
+      "autocomplete",
+      "formatting",
+      "diagnostics",
+      "antt"
     ],
-    "summary": "Highlight Rattle and AnTT, insert proof snippets and jump to compiler errors in VS Code.",
-    "docs": "https://github.com/rattle-stack/tools/tree/rattle-init-v0.4.0/vscode",
-    "release_url": "https://github.com/rattle-stack/tools/releases/tag/rattle-init-v0.4.0",
+    "summary": "Complete Rattle code, navigate local definitions and format indentation in VS Code. Includes AnTT highlighting.",
+    "docs": "https://github.com/rattle-stack/tools/tree/rattle-init-v0.5.0/vscode",
+    "release_url": "https://github.com/rattle-stack/tools/releases/tag/rattle-init-v0.5.0",
     "artifact": {
-      "url": "https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.4.0/rattle-antt.vsix",
-      "sha256": "01f431fc03aadc001c3d18ccaf397c8b14d50ddb082fbef7b841955328e31ac8"
+      "url": "https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.5.0/rattle-antt.vsix",
+      "sha256": "f1fc4d5985d5d54c448781e8b7fa6a470bc475701b63d26d9e8365908b68a838"
     },
     "install": "code --install-extension ./rattle-antt.vsix",
     "install_note": "Download and verify the VSIX below. In VS Code 1.85 or later you can also choose Install from VSIX.",
     "usage": "rtfn\natproofs",
-    "usage_note": "Try the first snippet in a .rt file and the second in an empty .antt proof file.",
+    "usage_note": "Try rtfn in a .rt file and atproofs in a .antt file. Live diagnostics cover Rattle structure only.",
     "evidence": {
-      "label": "Editor package checked",
-      "scope": "The package checks cover grammars, snippets and the problem matcher. It has no runtime activation code and never runs a compiler.",
-      "url": "https://github.com/rattle-stack/tools/actions/runs/51349947404"
+      "label": "Editor workflow",
+      "url": "https://github.com/rattle-stack/tools/actions/runs/51510064247",
+      "scope": "The editor suite exercises grammars, snippets and the extension entrypoint with a mock VS Code host. Editor diagnostics do not check types or proofs."
     },
     "kind": "tool",
     "depends": []
