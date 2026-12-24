@@ -42,7 +42,7 @@ To let a coding assistant read a project you have chosen, see the [MCP guide](ht
 
 ## Search offline
 
-For a complete walkthrough without a network connection, get the [offline starter kit](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.5.0/RattleStack-Starter-0.5.0.zip) and [its checksum](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.5.0/RattleStack-Starter-0.5.0.zip.sha256). It includes the released Python packages, the game replay, a working two-module example, a saved copy of this registry and the VS Code extension. The [0.4.0 kit](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.4.0/RattleStack-Starter-0.4.0.zip) remains available.
+For a complete walkthrough without a network connection, get the [offline starter kit](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.6.0/RattleStack-Starter-0.6.0.zip) and [its checksum](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.6.0/RattleStack-Starter-0.6.0.zip.sha256). It includes the released Python packages, the game replay, a working two-module example, a saved copy of this registry and the VS Code extension. The [0.5.0 kit](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.5.0/RattleStack-Starter-0.5.0.zip) remains available.
 
 Download the [index snapshot](https://rattle-stack.github.io/registry/registry-snapshot.zip) and its [checksum](https://rattle-stack.github.io/registry/registry-snapshot.zip.sha256). Check the digest before unpacking it. From the directory where you unpacked it, run the following.
 
