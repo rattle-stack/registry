@@ -7,7 +7,9 @@
 
 [**Browse packages**](https://rattle-stack.github.io/registry/) · [Submit a library](CONTRIBUTING.md) · [Community](https://github.com/rattle-stack/registry/discussions) · [Understand a check](SECURITY.md) · [Report a problem](https://github.com/rattle-stack/registry/issues)
 
-Find Rattle libraries, choose a release and see who maintains it. The registry publishes metadata. **Downloads come directly from each author's GitHub release.** Every library page shows its source, dependencies, license, release digest and the scope of available checks.
+Find Rattle libraries, choose a release and see who maintains it. The registry publishes metadata. **Library downloads come directly from each author's GitHub release.** Every library page shows its source, dependencies, license, release digest and the scope of available checks.
+
+**Start here** · [Packet reader](https://rattle-stack.github.io/registry/packages/core-binary/) · [Command-line tools](https://rattle-stack.github.io/registry/packages/rattle-init/) · [Project roadmap](https://github.com/rattle-stack/core/issues/9)
 
 ## Try one package
 
@@ -17,7 +19,7 @@ In a Python 3.11+ virtual environment, try a packet reader without installing a 
 python3 -m pip install "rattle-init==0.4.0"
 rattle-stack search packet
 rattle-stack show core-binary
-rattle-stack new packets --with core-binary@0.2.0
+rattle-stack new packets --with core-binary@0.3.0
 cd packets
 rattle-stack why bytes
 rattle-stack audit
@@ -51,14 +53,16 @@ common --registry=https://bcr.bazel.build
 Keep your existing Rattle toolchain override. Add this dependency to the root `MODULE.bazel`.
 
 ```starlark
-bazel_dep(name = "rattlestack_core", version = "0.2.0")
+bazel_dep(name = "rattlestack_core", version = "0.3.0")
 ```
 
-Then add `"@rattlestack_core//binary:stack_binary"` to your target's `deps`. Review the [pinned inputs](https://rattle-stack.github.io/registry/modules/rattlestack_core/0.2.0/source.json) before building, and commit the resulting Bazel lock. The Rattle compiler has its own [setup requirements](https://github.com/rattle-stack/core#build-and-check).
+Then add `"@rattlestack_core//binary:stack_binary"` to your target's `deps`. Review the [pinned inputs](https://rattle-stack.github.io/registry/modules/rattlestack_core/0.3.0/source.json) before building, and commit the resulting Bazel lock. The Rattle compiler has its own [setup requirements](https://github.com/rattle-stack/core#build-and-check).
 
 ## How the registry works
 
-Each release lives in `packages/MODULE/VERSION/`. Its three files describe the original archive, exact module declaration and listing. The generator builds a [Bazel index](https://bazel.build/external/registry) and the [search catalog](https://rattle-stack.github.io/registry/index.json) from the same files. Link to a package by its stable ID, such as [core-binary](https://rattle-stack.github.io/registry/#/packages/core-binary).
+Each release lives in `packages/MODULE/VERSION/`. Its three files describe the original archive, exact module declaration and listing. The generator builds a [Bazel index](https://bazel.build/external/registry) and the [search catalog](https://rattle-stack.github.io/registry/index.json) from the same files. Link to a package by its stable ID, such as [core-binary](https://rattle-stack.github.io/registry/packages/core-binary/).
+
+Copy the full selector from a library row to pin the exact version. Direct dependencies are the targets the author lists. Indirect dependencies are the additional targets those imports need. The reverse links show other exports in the same release that use this one.
 
 [Contributing](CONTRIBUTING.md) explains publishing, corrections and withdrawals. The [review guide](MAINTAINERS.md) explains what maintainers check and how to help. Read the [design notes](DESIGN.md) for how both installation paths work, what gets pinned and what remains outside this release.
 

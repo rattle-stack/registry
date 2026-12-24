@@ -10,10 +10,30 @@ from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
-from scripts.build import ROOT, audit_blob, build, check_history, public_files, read
+from scripts.build import ROOT, audit_blob, build, check_history, indirect_exports, public_files, read
 
 
 class RegistryTests(unittest.TestCase):
+    def test_indirect_graph_deduplicates_paths_and_omits_direct_targets(self):
+        edges = {"a": ["b", "c"], "b": ["c", "d"], "c": ["d"], "d": ["e"], "e": []}
+        graph = {name: {"uses": children} for name, children in edges.items()}
+        self.assertEqual(indirect_exports(graph, "a"), ["d", "e"])
+        self.assertEqual(indirect_exports(graph, "b"), ["e"])
+        self.assertEqual(indirect_exports(graph, "d"), [])
+
+    def test_active_cards_use_the_reviewed_installer_version(self):
+        index = json.loads(public_files(ROOT)["index.json"])
+        installer, = (item for item in index["packages"] if item["id"] == "rattle-init")
+        pin = f"rattle-init=={installer['version']}"
+        requirements = (ROOT / "client-requirements.txt").read_text(encoding="utf-8")
+        self.assertIn(pin + " --hash=sha256:", requirements)
+        if installer.get("artifact"):
+            self.assertIn(pin + " --hash=sha256:" + installer["artifact"]["sha256"], requirements)
+        for row in index["packages"]:
+            if row.get("module"):
+                self.assertIn(pin, row["install"])
+                self.assertIn(f"--with {row['id']}@{row['version']}", row["install"])
+
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)

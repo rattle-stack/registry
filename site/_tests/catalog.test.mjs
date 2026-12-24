@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { pathToFileURL } from "node:url";
-import { listURL, packageURL, readIndex, routeFor, searchIndex } from "../catalog.mjs";
+import { consumers, inventoryText, listURL, packageURL, readIndex, routeFor, searchIndex } from "../catalog.mjs";
 
 const site = path => readFile(new URL("../" + path, import.meta.url), "utf8");
 const indexPath = process.env.REGISTRY_INDEX ? pathToFileURL(process.env.REGISTRY_INDEX) : new URL("../index.json", import.meta.url);
@@ -37,12 +37,40 @@ test("every published package has a stable, direct route and linked dependencies
   assert.equal(packages.size, published.packages.length);
   for (const item of packages.values()) {
     assert.equal(packages.get(routeFor(packageURL(item.id)).id), item);
-    for (const id of item.depends) assert.ok(packages.has(id), item.id + " references " + id);
+    for (const id of [...item.depends, ...item.indirect]) {
+      assert.equal(packages.get(id)?.module, item.module, item.id + " references " + id);
+    }
   }
 });
 
+test("directory inventory and filters follow the active release set", () => {
+  const packages = readIndex(published);
+  const { counts, items } = searchIndex(packages)();
+  assert.equal(items.length, published.packages.length);
+  for (const kind of ["library", "example", "tool"]) {
+    assert.equal(counts.get(kind) ?? 0, published.packages.filter(i => i.kind === kind).length);
+  }
+  const expected = new Set();
+  for (const [name, module] of Object.entries(published.modules)) {
+    for (const [version, release] of Object.entries(module.versions)) {
+      if (!Object.hasOwn(module.yanked ?? {}, version)) {
+        for (const key of release.exports) expected.add(name + "/" + key);
+      }
+    }
+  }
+  const listed = items.filter(item => item.module).map(item => item.module + "/" + item.name);
+  assert.equal(listed.length, expected.size);
+  assert.deepEqual(new Set(listed), expected);
+  assert.equal(inventoryText(new Map()), "");
+  assert.equal(inventoryText(readIndex(index({ ...base, kind: "tool" }))), "1 developer tool");
+  const words = inventoryText(packages);
+  if (listed.length) assert.ok(words.includes(listed.length + " export"));
+  if (counts.get("tool")) assert.ok(words.includes(counts.get("tool") + " developer tool"));
+});
+
 test("catalog links resolve to the correct module version and both hashes match", async () => {
-  for (const item of readIndex(published).values()) {
+  const packages = readIndex(published);
+  for (const item of packages.values()) {
     if (!item.module || !published.modules) {
       assert.equal(item.catalog, null);
       continue;
@@ -55,6 +83,21 @@ test("catalog links resolve to the correct module version and both hashes match"
     assert.equal(catalog.sha256, item.artifact.sha256);
     assert.equal(catalog.url, item.artifact.url);
     assert.equal(catalog.libraries[item.name].label, item.target);
+    const prefix = published.modules[item.module].short + "-";
+    const slug = name => prefix + name.replaceAll("_", "-");
+    const direct = catalog.libraries[item.name].uses;
+    const reachable = new Set(direct);
+    for (const name of reachable) {
+      for (const child of catalog.libraries[name].uses) reachable.add(child);
+    }
+    assert.deepEqual(item.depends, direct.map(slug));
+    assert.deepEqual(item.indirect, [...reachable].filter(name => !direct.includes(name)).sort().map(slug));
+    for (const field of ["depends", "indirect"]) {
+      const matches = consumers(packages, item, field).sort();
+      const sameRelease = published.packages.filter(p => p.module === item.module &&
+        p.version === item.version && p[field]?.includes(item.id)).map(p => p.id).sort();
+      assert.deepEqual(matches, sameRelease);
+    }
   }
 });
 
@@ -120,7 +163,9 @@ test("rejects malformed metadata and unsafe destinations before creating any lin
     { evidence: { label: "Example", url: "http://example.org", scope: "Example" } },
     { artifact: { url: base.source, sha256: "truncated" } },
     { artifact: { url: "javascript:void(0)", sha256: "a".repeat(64) } },
-    { install_note: {} }, { usage_note: [] },
+    { install_note: {} }, { usage_note: [] }, { indirect: ["x", null] },
+    { guides: [{ label: "Remote", url: "https://example.com/different" }] },
+    { release_url: "javascript:void(0)" },
   ]) {
     assert.throws(() => readIndex(index({ ...base, ...invalid })));
   }

@@ -1,0 +1,143 @@
+{
+  "author": "RattleStack",
+  "author_url": "https://github.com/rattle-stack",
+  "license": "Apache-2.0",
+  "source": "https://github.com/rattle-stack/core",
+  "short": "core",
+  "kind": "library",
+  "evidence": {
+    "label": "Core build record",
+    "url": "https://github.com/rattle-stack/core/actions/runs/51403358971",
+    "scope": "See the linked workflow for the library builds, executable examples and rejected variants. A proof covers the written contracts. Numerical samples are separate tests."
+  },
+  "libraries": {
+    "binary": {
+      "summary": "Read or write 16-bit and 32-bit words in either byte order. A short write leaves the buffer unchanged.",
+      "tags": [
+        "networking",
+        "protocols",
+        "parsing",
+        "endianness",
+        "packet"
+      ],
+      "usage": "use stack_binary::read_u16_be;\nlet packet = [0x12u8, 0x34];\nlet (next, value, ok) = read_u16_be(&packet, 0);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.3.0/binary"
+    },
+    "bytes": {
+      "summary": "Encode and decode unsigned 16-bit words from individual bytes in wire order.",
+      "tags": [
+        "encoding",
+        "protocols",
+        "network",
+        "packet"
+      ],
+      "usage": "use stack_bytes::read_be;\nlet port = read_be(0x01, 0xbb);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.3.0/bytes"
+    },
+    "linear": {
+      "summary": "Dot products, cross products, lengths and normalization for 2D and 3D vectors.",
+      "tags": [
+        "geometry",
+        "vectors",
+        "math",
+        "graphics"
+      ],
+      "usage": "use stack_linear::normalize2_f32;\nlet point = (f32::from_bits(0x40400000), f32::from_bits(0x40800000));\nlet direction = normalize2_f32(point); // (3, 4) / 5",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.3.0/linear"
+    },
+    "math": {
+      "summary": "Compute reciprocal square roots with IEEE edge cases or try the two-step f32 approximation.",
+      "tags": [
+        "numerics",
+        "floats",
+        "inverse-sqrt",
+        "math"
+      ],
+      "usage": "use stack_math::rsqrt_f32;\nlet four = f32::from_bits(0x40800000);\nlet half = rsqrt_f32(four);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.3.0/math"
+    },
+    "spans": {
+      "summary": "Take a complete byte range, clip it to bounds or keep the original cursor on short input.",
+      "tags": [
+        "buffers",
+        "ranges",
+        "parsing"
+      ],
+      "usage": "use stack_spans::take_exact;\nlet (next, consumed) = take_exact(0, 4, 8);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.3.0/spans"
+    },
+    "ascii": {
+      "summary": "Parse decimal and hexadecimal digits. When a new digit would overflow a number, keep its previous value.",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.3.0/ascii",
+      "tags": [
+        "text",
+        "numbers",
+        "ascii",
+        "parsing"
+      ],
+      "usage": "use stack_ascii::push_decimal_u32;\nlet (value, ok) = push_decimal_u32(4, 50); // 42, true"
+    },
+    "text": {
+      "summary": "Decode a UTF-8 scalar, find a delimiter or consume a prefix. A failed read preserves the starting offset.",
+      "tags": [
+        "parsing",
+        "delimiter",
+        "bytes",
+        "prefix",
+        "search",
+        "utf8",
+        "unicode"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.3.0/text",
+      "usage": "use stack_text::find_byte;\nlet field = [65u8, 44, 66];\nlet (comma, found) = find_byte(&field, 0, 3, 44); // (1, true)"
+    },
+    "queue": {
+      "summary": "Store bytes in a fixed-size circular queue. Push, pop or inspect a byte without allocating storage.",
+      "tags": [
+        "queue",
+        "buffers",
+        "fifo",
+        "streaming",
+        "ring-buffer"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.3.0/queue",
+      "usage": "use stack_queue::peek_byte;\nlet storage = [66u8, 67, 65];\nlet (front, found) = peek_byte(&storage, 2, 3, 0); // (65, true)"
+    },
+    "matrix": {
+      "summary": "Transform 2D vectors with 2×2 matrices. Compose transforms, transpose entries or compute the determinant.",
+      "tags": [
+        "graphics",
+        "vectors",
+        "math",
+        "transforms",
+        "matrix"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.3.0/matrix",
+      "usage": "use stack_matrix::transpose2_f32;\nlet m: (f32, f32, f32, f32) = (1.0, 2.0, 3.0, 4.0);\nlet transposed = transpose2_f32(m); // (1, 3, 2, 4)"
+    },
+    "frames": {
+      "summary": "Read or write a two-byte length header. Tell a split frame from an oversized or truncated payload.",
+      "tags": [
+        "streaming",
+        "packet",
+        "networking",
+        "framing",
+        "protocols"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.3.0/frames",
+      "usage": "use stack_frames::read_frame;\nlet data = [0u8, 2, 65, 66];\nlet (next, size, status) = read_frame(&data, 0, 64, false); // (4, 2, COMPLETE)"
+    },
+    "rle": {
+      "summary": "Read and write byte runs using a count and a value. Reject incomplete records and zero counts.",
+      "tags": [
+        "compression",
+        "encoding",
+        "bytes",
+        "run-length",
+        "rle"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.3.0/rle",
+      "usage": "use stack_rle::read_run;\nlet encoded = [3u8, 65];\nlet (next, count, value, ok) = read_run(&encoded, 0); // (2, 3, 65, true)"
+    }
+  }
+}

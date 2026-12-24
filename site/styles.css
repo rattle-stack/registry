@@ -94,6 +94,23 @@ h3 { font-size: .95rem; }
 .search kbd { font-size: .875rem; border: 1px solid #d8d8d5; border-bottom-width: 2px; border-radius: 4px; padding: 0 .45rem; }
 .clear { padding: .5rem; margin-right: -.5rem; }
 .clear:hover { color: var(--ink); }
+.shortcuts, .guides {
+  display: flex; flex-wrap: wrap; gap: .7rem 1.75rem; align-items: center;
+  font-size: .9rem; font-weight: 560; color: var(--copper);
+}
+.shortcuts { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.shortcuts a { text-decoration: none; }
+.shortcuts a:hover { text-decoration: underline; }
+.shortcuts a:last-child { margin-left: auto; color: var(--text); }
+.guides { margin-top: 1.15rem; }
+.selector {
+  position: relative; display: inline-flex; align-items: center; gap: .25rem; min-width: 0;
+  border-radius: .3rem; background: #f2f1eb; padding-left: .45rem;
+  font: .78rem var(--mono); color: var(--text);
+}
+.selector .copy { font: 550 .76rem system-ui, sans-serif; padding: .32rem .45rem; }
+.selector .copy:hover { background: #ffebd6; color: var(--copper); }
+.selector .icon { width: 13px; height: 13px; }
 
 .controls { border-bottom: 1px solid #c5c9c9; justify-content: space-between; }
 .filters { gap: clamp(1rem, 3vw, 2.15rem); }
@@ -272,6 +289,9 @@ footer a { text-decoration: none; }
 }
 
 @media (max-width: 44rem) {
+  .shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; font-size: .84rem; }
+  .shortcuts a:last-child { margin: 0; }
+  .selector { font-size: .75rem; }
   .masthead .wrap { min-height: 4rem; }
   .brand { font-size: 1.05rem; margin-left: -.35rem; gap: .2rem; }
   .brand img { width: 2.75rem; }

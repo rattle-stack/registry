@@ -73,6 +73,7 @@ class ShareTests(unittest.TestCase):
         directory = Page(files["packages/index.html"])
         self.assertEqual(directory.links("canonical"), [BASE + "packages/"])
         expected = [BASE, BASE + "packages/"]
+        latest = {i["id"]: i["version"] for i in index["packages"]}
         for item in index["packages"]:
             prefix = "packages/" + item["id"] + "/"
             self.assertIn("./" + item["id"] + "/", directory.hrefs)
@@ -102,12 +103,17 @@ class ShareTests(unittest.TestCase):
                 self.assertIn(url, page.hrefs)
                 self.assertIn(item["artifact"]["sha256"], page.text)
                 release = url.rsplit("/", 1)[0].replace("/releases/download/", "/releases/tag/")
-            else:
+            if item.get("release_url"):
                 release = item["release_url"]
             self.assertIn(release, page.hrefs)
             self.assertEqual(page.links("related"), [release])
-            for dep in item["depends"]:
-                self.assertIn("../" + dep + "/", page.hrefs)
+            for dep in item["depends"] + item.get("indirect", []):
+                if latest[dep] == item["version"]:
+                    self.assertIn("../" + dep + "/", page.hrefs)
+                else:
+                    self.assertIn(f'../../modules/{item["module"]}/{item["version"]}/catalog.json', page.hrefs)
+            for guide in item.get("guides", []):
+                self.assertIn(guide["url"], page.hrefs)
         self.assertCountEqual(locations(files), expected)
         self.assertTrue((ROOT / "site/assets/rattlestack.png").is_file())
 

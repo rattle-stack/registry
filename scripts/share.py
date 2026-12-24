@@ -8,6 +8,7 @@ from xml.etree import ElementTree as ET
 BASE = "https://rattle-stack.github.io/registry/"
 IMAGE = BASE + "assets/rattlestack.png"
 REPOSITORY = "https://github.com/rattle-stack/registry"
+ROADMAP = "https://github.com/rattle-stack/core/issues/9"
 KINDS = {"library": "Library export", "example": "Example export", "tool": "Tool"}
 
 
@@ -101,6 +102,7 @@ def _page(root: str, path: str, title: str, summary: str, content: str,
       <nav aria-label="Resources">
         <a href="{root}">Search packages</a>
         <a href="{REPOSITORY}/discussions">Community</a>
+        <a href="{ROADMAP}">Roadmap</a>
         <a href="{root}index.json">Index JSON</a>
         <a href="{REPOSITORY}/issues">Report an issue</a>
       </nav>
@@ -121,6 +123,43 @@ def _snippet(title: str, command: str, note: str | None) -> str:
           {description}
           <pre><code>{escape(command)}</code></pre>
         </section>"""
+
+
+def _relationships(item, packages):
+    groups = [("Direct dependencies", item.get("depends", [])),
+              ("Indirect dependencies", item.get("indirect", []))]
+    for label, field in (("Used directly by", "depends"), ("Used indirectly by", "indirect")):
+        groups.append((label, sorted(key for key, other in packages.items()
+                                     if other.get("module") == item.get("module")
+                                     and other["version"] == item["version"]
+                                     and item["id"] in other.get(field, []))))
+    sections = []
+    for index, (title, ids) in enumerate(groups):
+        if index and not ids:
+            continue
+        sections.append(f"<h2>{title}</h2>")
+        if not ids:
+            sections.append("<p>None listed in this directory.</p>")
+            continue
+        sections.append('<ul class="references">')
+        for key in ids:
+            if key not in packages:
+                sections.append(f'<li>{escape(key)} (outside this index)</li>')
+                continue
+            dep = packages[key]
+            link = f"../{key}/"
+            label = escape(dep["name"])
+            if item.get("module") and dep["version"] != item["version"]:
+                # Never replace an older dependency with another version's card.
+                module, version = item["module"], item["version"]
+                if not re.fullmatch(r"[a-z][a-z0-9_.-]*", module) or not re.fullmatch(r"\d+\.\d+\.\d+", version):
+                    raise ValueError("Unsafe module or version in catalog link")
+                link = f"../../modules/{module}/{version}/catalog.json"
+                label += " · pinned catalog"
+            sections.append(f'<li><a href="{link}"><code>{label}</code>'
+                            f'<span class="version">{escape(item["version"])}</span></a></li>')
+        sections.append("</ul>")
+    return "".join(sections)
 
 
 def _listing(item: dict, packages: dict[str, dict]) -> bytes:
@@ -160,13 +199,9 @@ def _listing(item: dict, packages: dict[str, dict]) -> bytes:
         commands += _snippet("Usage", item["usage"], item.get("usage_note"))
     elif item.get("usage_note") and item["usage_note"] != item.get("install_note"):
         commands += f'<p>{escape(item["usage_note"])}</p>'
-    deps = []
-    for key in item.get("depends", []):
-        if key in packages:
-            deps.append(f'<li><a href="../{key}/"><code>{escape(packages[key]["name"])}</code></a></li>')
-        else:
-            deps.append(f'<li>{escape(key)} (outside this index)</li>')
-    links = '<ul class="references">' + "".join(deps) + '</ul>' if deps else "<p>None listed in this directory.</p>"
+    guides = "".join(f'<a href="{_url(g["url"])}">{escape(g["label"])} ↗</a>' for g in item.get("guides", []))
+    if guides:
+        guides = f'<div class="guides">{guides}</div>'
     content = f"""<div class="hero">
       <div class="wrap detail-heading">
         <div class="package-actions"><a class="back" href="../">← All listings</a></div>
@@ -182,8 +217,9 @@ def _listing(item: dict, packages: dict[str, dict]) -> bytes:
           <a class="plain-button" href="{_url(item['docs'])}">Documentation ↗</a>
           <a class="plain-button" href="{_url(item['source'])}">Source code ↗</a>
         </div>
+        {guides}
         {commands}
-        <section class="relationships"><h2>Direct dependencies</h2>{links}</section>
+        <section class="relationships">{_relationships(item, packages)}</section>
       </div>
       <aside aria-label="Package information">
         <section><h2>Release details</h2>
@@ -200,11 +236,12 @@ def _directory(packages: dict[str, dict]) -> bytes:
     rows = []
     for item in sorted(packages.values(), key=lambda p: (p["name"].casefold(), p["id"])):
         module = f'<code>{escape(item["module"])}</code>' if item.get("module") else ""
+        pin = (item["id"] + "@" if module else "") + item["version"]
         rows.append(f"""<li class="result">
           <div class="description">
             <div class="identity">
               <h2><a class="package-name" href="./{item['id']}/">{escape(item['name'])}</a></h2>
-              <span class="version">{escape(item['version'])}</span>
+              <span class="version">{escape(pin)}</span>
               <span class="muted">{KINDS[item['kind']]} {module}</span>
             </div>
             <p>{escape(item['summary'])}</p>

@@ -1,0 +1,115 @@
+{
+  "schema": "rattlestack-core/1",
+  "module": "rattlestack_core",
+  "version": "0.3.0",
+  "url": "https://github.com/rattle-stack/core/releases/download/v0.3.0/rattlestack-core-0.3.0.zip",
+  "strip_prefix": "rattlestack-core-0.3.0",
+  "sha256": "8678b6e46a33b085df9940ea0654d3c8785f2895918487fef89e4c2d053a7fe9",
+  "libraries": {
+    "ascii": {
+      "crate": "stack_ascii",
+      "label": "@rattlestack_core//ascii:stack_ascii",
+      "uses": []
+    },
+    "binary": {
+      "crate": "stack_binary",
+      "label": "@rattlestack_core//binary:stack_binary",
+      "uses": [
+        "bytes"
+      ]
+    },
+    "bytes": {
+      "crate": "stack_bytes",
+      "label": "@rattlestack_core//bytes:stack_bytes",
+      "uses": []
+    },
+    "frames": {
+      "crate": "stack_frames",
+      "label": "@rattlestack_core//frames:stack_frames",
+      "uses": [
+        "binary"
+      ]
+    },
+    "linear": {
+      "crate": "stack_linear",
+      "label": "@rattlestack_core//linear:stack_linear",
+      "uses": [
+        "math"
+      ]
+    },
+    "math": {
+      "crate": "stack_math",
+      "label": "@rattlestack_core//math:stack_math",
+      "uses": []
+    },
+    "matrix": {
+      "crate": "stack_matrix",
+      "label": "@rattlestack_core//matrix:stack_matrix",
+      "uses": [
+        "linear"
+      ]
+    },
+    "queue": {
+      "crate": "stack_queue",
+      "label": "@rattlestack_core//queue:stack_queue",
+      "uses": []
+    },
+    "rle": {
+      "crate": "stack_rle",
+      "label": "@rattlestack_core//rle:stack_rle",
+      "uses": []
+    },
+    "spans": {
+      "crate": "stack_spans",
+      "label": "@rattlestack_core//spans:stack_spans",
+      "uses": []
+    },
+    "text": {
+      "crate": "stack_text",
+      "label": "@rattlestack_core//text:stack_text",
+      "uses": []
+    }
+  },
+  "files": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "MODULE.bazel": "3788101ffb9f205fde93d19c4be52cb6637fe7270013a46dd1ed994f876ecd51",
+    "NOTICE": "47f21b335894439704116dd9fb48fc1c310ec63849d9f7af24825dfa3aadd77d",
+    "ascii/BUILD.bazel": "159361d62ca8d3d3033b55f890e34b4463955c190fcbdaa78becf8da8dac79fc",
+    "ascii/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "ascii/src/lib.rt": "a1c4587594c7020838de4aea974ac4d378947a52183857e04cba53584a264016",
+    "binary/BUILD.bazel": "8f84c73a15a3ff4a14ae1061507a95491650ca2962ee171bccde96422c98c61a",
+    "binary/proofs/Lib.antt": "47b08f64cc31dc0cada3ead611e3967764c6bdbef705211015d5f0de5f78c9a1",
+    "binary/src/lib.rt": "c63ffb9cef616b669f55287dc2d114c7879780c39272a9ca04098a17946a1f4b",
+    "bytes/BUILD.bazel": "8e1ba2d867952c3d08ee298d2c9de7b868a68b0190967e73161a49872ef8921a",
+    "bytes/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "bytes/src/lib.rt": "d0bc8cb3b8bd8d4888e282f53b29c5c7a622daa60c956061bc003e1db621d8c4",
+    "frames/BUILD.bazel": "c01c9054ac6651f45e4e5a74484e53518b8076491d1f8bf53efa1fa03b45f881",
+    "frames/proofs/Lib.antt": "179313712617ba3a81a42a02f1c12bc73be2ba906c9281f443ba0fc891591d00",
+    "frames/src/lib.rt": "b8dedd222feefb5fcf0c8dfacdaaadcbea9f33b894921597d72c30420bb646a2",
+    "linear/BUILD.bazel": "a8c99fd20b4e9cd39c4fd101b122ef39eb0e613d9fc4ea45efadc23fdd02bcd6",
+    "linear/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "linear/specs/Lib.antt": "cfdffc4c65d71e49b9545ed5040c5bf618f6e05f1697a59f8c2e8ac1c1b09e1d",
+    "linear/src/lib.rt": "f58c0152bd4f2e310a0dc4271255027dc750e8ffe9b3b9e621740fceb4649fde",
+    "math/BUILD.bazel": "2d7b53568f8d99dad02ac6e578ec444172d8a16442cc5fc1819e6c4ade208913",
+    "math/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "math/specs/Lib.antt": "b12feee2ce63908746ab1068f02541fe9ff2b9a79080da97198f580e51f25987",
+    "math/src/lib.rt": "4caa592c1f19c107d9288b67f3c2765884754d910dc430a0ca9a34ee6c034882",
+    "matrix/BUILD.bazel": "87f46e5952686bd271ebc1ca9cbd2b56cb6709d5555b8db7b1f58d9d65d247dc",
+    "matrix/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "matrix/src/lib.rt": "65b02d8749764946fb22e080ccaa8cd94110a7088df62b17bcb846aeea8be4d4",
+    "queue/BUILD.bazel": "83764d4c0945f169f5da1dc8de6a37495f487834941e318aeae539ff818e9be4",
+    "queue/proofs/Lib.antt": "179313712617ba3a81a42a02f1c12bc73be2ba906c9281f443ba0fc891591d00",
+    "queue/src/lib.rt": "bf900b143d59852852f71eedaccdd50a3caca59efd06247bef0182c5bc99a086",
+    "rle/BUILD.bazel": "37255a134cdd128d2e6469b7d8c471b8666753fd6f78f47b933864dc3ca09455",
+    "rle/proofs/Lib.antt": "47b08f64cc31dc0cada3ead611e3967764c6bdbef705211015d5f0de5f78c9a1",
+    "rle/src/lib.rt": "6b53316e16835bab35000b9331a4a7999970ca80cd21f10f9a86338c147b00f1",
+    "spans/BUILD.bazel": "be50dc501e67ed3a5f214256a35ee50091165773bd6145e0209711cea288ebfa",
+    "spans/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "spans/src/lib.rt": "a87cd412be6d5408519462780c86e850006604f28dab67b9836e19b4d9c06b28",
+    "text/BUILD.bazel": "6dec7c094df7afcfa72a5e8527c146ce20685e198cb9327f4d737422fdc28a97",
+    "text/proofs/Invariants.antt": "53bf8600d210a3044f6853bc7fa8e19506cb384cf060be8e77dc652087aba87e",
+    "text/proofs/Lib.antt": "179313712617ba3a81a42a02f1c12bc73be2ba906c9281f443ba0fc891591d00",
+    "text/specs/Lib.antt": "ba5dc2afa73dc1c43772f10b3fce741f5f68f427aba5f05fe601f25dc26d3bfb",
+    "text/src/lib.rt": "12d5c7d6f219cad74e14fe0b5b4eb292694b73ca0cb39dc3375d6995b8dc1d6e"
+  }
+}

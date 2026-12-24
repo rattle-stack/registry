@@ -1,11 +1,11 @@
-import { kinds, listURL, packageURL, readIndex, routeFor, searchIndex } from "./catalog.mjs";
+import { consumers, inventoryText, kinds, listURL, packageURL, readIndex, routeFor, searchIndex } from "./catalog.mjs";
 
 const main = document.querySelector("main");
 const announcement = document.querySelector("#announcement");
 const registry = "https://github.com/rattle-stack/registry";
 const authorGuide = registry + "/blob/main/CONTRIBUTING.md";
 const proposal = registry + "/issues/new?template=package.yml";
-const initDocs = "https://github.com/rattle-stack/tools/blob/rattle-init-v0.4.0/init/";
+const roadmap = "https://github.com/rattle-stack/core/issues/9";
 const upstream = "https://github.com/anthropics/rattle";
 const publicDirectory = "https://rattle-stack.github.io/registry/";
 const icons = {
@@ -71,13 +71,19 @@ function listingKind(item) {
   return item.module ? kind + " export" : kind;
 }
 
+function selector(item) {
+  if (!item.module) return version(item);
+  const pin = code(item.id + "@" + item.version);
+  return div("selector", pin, copyButton(pin, "selector " + pin.textContent));
+}
+
 function row(item) {
   return el("li", { class: "result" },
     div("glyph " + item.kind, icon(item.kind, 23)),
     div("description",
       div("identity",
         el("h2", {}, link(packageURL(item.id), item.name, "package-name")),
-        version(item), muted([listingKind(item), item.module ? code(item.module) : null])),
+        selector(item), muted([listingKind(item), item.module ? code(item.module) : null])),
       paragraph(item.summary), tags(item)),
     div("credit", author(item), muted(item.license)),
     icon("next", 21));
@@ -90,16 +96,14 @@ let lastList = "#/";
 let lastRow;
 let listScroll = 0;
 
-function inventory() {
-  const entries = Array.from(packages.values());
-  const exports = entries.filter(item => item.module);
-  const modules = new Set(exports.map(item => item.module));
-  const tools = entries.filter(item => item.kind === "tool");
-  const count = (n, noun) => n + " " + noun + (n === 1 ? "" : "s");
-  const parts = [];
-  if (exports.length) parts.push(count(exports.length, "export") + " from " + count(modules.size, "module"));
-  if (tools.length) parts.push(count(tools.length, "developer tool"));
-  return parts.length ? el("p", { class: "inventory" }, parts.join("  ·  ")) : null;
+function shortcuts() {
+  const cli = packages.get("rattle-init");
+  const [setup, game] = cli?.guides ?? [];
+  return el("nav", { class: "shortcuts", "aria-label": "Getting started" },
+    setup ? outside(setup.url, setup.label) : cli && link(packageURL(cli.id), "Get the CLI"),
+    packages.has("core-binary") ? link(packageURL("core-binary"), "Read a packet") : null,
+    game && outside(game.url, game.label),
+    outside(roadmap, "Roadmap"));
 }
 
 function directory(state) {
@@ -114,7 +118,8 @@ function directory(state) {
   const form = el("form", { role: "search", class: "search" }, icon("search", 24), input, clear, shortcut);
   const hero = div("hero",
     div("wrap search-heading",
-      div("find", el("h1", {}, "Packages for ", el("em", {}, "Rattle")), form, inventory()),
+      div("find", el("h1", {}, "Packages for ", el("em", {}, "Rattle")), form,
+        el("p", { class: "inventory" }, inventoryText(packages))),
       el("img", { src: "./assets/layers.svg", width: 426, height: 228, alt: "" })));
   const filters = el("nav", { class: "filters", "aria-label": "Package type" });
   const sort = el("select", { "aria-label": "Sort packages" },
@@ -173,7 +178,7 @@ function directory(state) {
     results.querySelector("a")?.focus();
   });
   update();
-  return [hero, div("wrap directory", controls, activeTag, total, results,
+  return [hero, div("wrap directory", shortcuts(), controls, activeTag, total, results,
     div("contribute", heading("Built a package for Rattle?"),
       link("#/publish", ["List your package", icon("next", 17)], "button")))];
 }
@@ -233,17 +238,23 @@ function snippet(title, text, note) {
 }
 
 function relationships(item) {
-  const dependents = Array.from(packages.values()).filter(p => p.depends.includes(item.id));
   const references = ids => el("ul", { class: "references" }, ids.map(id => {
     const dep = packages.get(id);
-    return el("li", {}, dep
-      ? link(packageURL(id), [code(dep.name), version(dep), icon("next", 17)])
-      : [code(id), muted("Not in this index")]);
+    if (!dep) return el("li", {}, code(id), muted("Not in this index"));
+    // A removed export can still be listed from a previous release. Its
+    // dependency belongs to that same release, even if a newer card exists.
+    if (item.module && item.version !== dep.version && item.catalog) {
+      return el("li", {}, link(item.catalog.href, [code(dep.name), version(item), muted("Pinned catalog")]));
+    }
+    return el("li", {}, link(packageURL(id), [code(dep.name), version(dep), icon("next", 17)]));
   }));
+  const group = (title, ids) => ids.length ? [heading(title), references(ids)] : null;
   return el("section", { class: "relationships" },
     heading("Direct dependencies"),
     item.depends.length ? references(item.depends) : paragraph("None listed in this directory."),
-    dependents.length ? [heading("Used by"), references(dependents.map(dep => dep.id))] : null);
+    group("Indirect dependencies", item.indirect),
+    group("Used directly by", consumers(packages, item, "depends")),
+    group("Used indirectly by", consumers(packages, item, "indirect")));
 }
 
 function evidence(item) {
@@ -290,10 +301,11 @@ function details(item) {
       back(lastList, lastList === "#/" ? "All packages" : "Search results"), permalink(item.id)),
       div("identity", el("h1", {}, item.name), version(item)),
       paragraph(item.summary),
-      div("byline", author(item), tags(item)))),
+      div("byline", author(item), item.release_url ? outside(item.release_url, "Upstream release") : null, tags(item)))),
     div("wrap details",
       div("instructions",
         div("links", outside(item.docs, "Documentation", "button"), outside(item.source, "Source code", "plain-button")),
+        item.guides.length ? div("guides", item.guides.map(guide => outside(guide.url, guide.label))) : null,
         snippet("Install", item.install, sameCommand ? notes : item.install_note),
         sameCommand ? null : snippet("Usage", item.usage, item.usage_note), relationships(item)),
       el("aside", { "aria-label": "Package information" }, release(item), evidence(item), artifact(item), moduleCatalog(item), readmeBadge(item.id, item.version)))];
@@ -307,6 +319,7 @@ function guide(title, summary, ...sections) {
 function publish() {
   const version = packages?.get("rattle-init")?.version;
   const pin = version?.match(/^\d+\.\d+\.\d+$/) ? version : "0.4.0";
+  const initDocs = "https://github.com/rattle-stack/tools/blob/rattle-init-v" + pin + "/init/";
   const preview = code('python3 -m pip install "rattle-init==' + pin + '"\nrattle-stack prepare rattle-package.json \\\n  --source https://github.com/OWNER/REPO \\\n  --author "Your team" --prefix packets \\\n  --license Apache-2.0 --dry-run');
   return guide("Publish a package",
     "List your library, tool or example. Readers see your name, follow your links and download directly from your release.",
@@ -351,7 +364,8 @@ function about() {
       " and its ", link("./registry-snapshot.zip.sha256", "checksum"),
       ". The snapshot contains JSON metadata. Before upgrading, check for more recent withdrawals online."),
     paragraph("Search runs in your browser. The ", link("./index.json", "JSON index"), " contains the same public metadata as this directory. Read the ",
-      outside(registry, "registry source"), " or ", link("#/publish", "list your own package"), "."));
+      outside(registry, "registry source"), ", review the ", outside(roadmap, "project roadmap"), " or ",
+      link("#/publish", "list your own package"), "."));
 }
 
 function render({ initial = false } = {}) {

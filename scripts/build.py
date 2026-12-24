@@ -248,6 +248,39 @@ def version_key(value):
     return tuple(map(int, value.split(".")))
 
 
+def indirect_exports(exports, key):
+    """Only traverse this release. A later export can have a different graph."""
+    direct = set(exports[key]["uses"])
+    seen = set(direct)
+    pending = list(direct)
+    while pending:
+        for child in exports[pending.pop()]["uses"]:
+            if child not in seen:
+                seen.add(child)
+                pending.append(child)
+    return sorted(seen - direct)
+
+
+def tool_links(tool):
+    link(tool["release_url"])
+    guides = tool.get("guides", [])
+    require(isinstance(guides, list) and len(guides) <= 4, "Invalid guide list")
+    for guide in guides:
+        require(isinstance(guide, dict) and set(guide) == {"label", "url"}, "Invalid guide fields")
+        text(guide["label"], 60)
+        link(guide["url"])
+        require(guide["url"].startswith(tool["source"] + "/"), "Guides must be upstream")
+    if tool.get("artifact") is not None:
+        artifact = tool["artifact"]
+        require(isinstance(artifact, dict) and set(artifact) == {"url", "sha256"}, "Invalid artifact")
+        link(artifact["url"])
+        field(artifact["sha256"], HASH)
+        require(artifact["url"].startswith(tool["source"] + "/releases/download/") or
+                (artifact["url"].startswith("https://files.pythonhosted.org/packages/") and
+                 tool["release_url"].startswith("https://pypi.org/project/")),
+                "Tool artifact must come from the linked project or PyPI")
+
+
 def snapshot(files):
     """A reproducible, data-only snapshot for disconnected CLI users."""
     payload = BytesIO()
@@ -266,6 +299,9 @@ def snapshot(files):
 
 def public_files(root, artifacts=None):
     packages = root / "packages"
+    tools = read(root / "collections.json")
+    client = next((field(tool["version"], VERSION) for tool in tools if tool["id"] == "rattle-init"
+                   and tool["source"] == "https://github.com/rattle-stack/tools"), CLIENT)
     outputs = {"bazel_registry.json": b"{}\n", ".nojekyll": b""}
     modules = {}
     cards = []
@@ -335,16 +371,19 @@ def public_files(root, artifacts=None):
                 "name": name, "id": uid, "version": cat["version"], "module": module,
                 "target": export["label"], "artifact": {"sha256": cat["sha256"], "url": cat["url"]},
                 "depends": [alias + "-" + n.replace("_", "-") for n in export["uses"]],
+                "indirect": [alias + "-" + n.replace("_", "-")
+                             for n in indirect_exports(cat["libraries"], name)],
                 "install_note": "Use Python 3.11+ in a new virtual environment. This creates a project without compiling it.",
-                "install": f'python3 -m pip install "rattle-init=={CLIENT}"\nrattle-stack new {demo} --with {uid}@{cat["version"]}\ncd {demo}\nrattle-stack lock --check\nrattle-stack check --dry-run',
+                "install": f'python3 -m pip install "rattle-init=={client}"\nrattle-stack new {demo} --with {uid}@{cat["version"]}\ncd {demo}\nrattle-stack lock --check\nrattle-stack check --dry-run',
                 "usage_note": "Put imports at the top of your Rattle file and statements inside a function.",
             })
     require(set(withdrawn) <= seen, "Cannot withdraw an unknown release")
-    for tool in read(root / "collections.json"):
-        require(tool["kind"] == "tool" and not tool["depends"], "Only standalone tools belong in collections")
+    for tool in tools:
+        require(tool["kind"] == "tool" and not tool["depends"] and not tool.get("indirect"),
+                "Only standalone tools belong in collections")
         listing(tool)
         attributed(tool)
-        link(tool["release_url"])
+        tool_links(tool)
         text(tool["install"], 1200, multiline=True)
         field(tool["id"], PREFIX)
         field(tool["name"], PREFIX)

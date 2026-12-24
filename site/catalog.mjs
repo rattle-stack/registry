@@ -47,7 +47,10 @@ export function readIndex(index) {
     if (!item || !kinds.has(item.kind) || byId.has(item.id)
       || ![item.id, item.name, item.summary, item.version, item.author, item.license].every(isText)
       || ![item.author_url, item.source, item.docs].every(https)
-      || ![item.tags, item.depends].every(values => Array.isArray(values) && values.every(isText))
+      || ![item.tags, item.depends, item.indirect ?? []].every(values => Array.isArray(values) && values.every(isText))
+      || (item.release_url != null && !https(item.release_url))
+      || (item.guides != null && (!Array.isArray(item.guides) || item.guides.length > 4 ||
+        !item.guides.every(guide => isText(guide?.label) && https(guide.url) && guide.url.startsWith(item.source + "/"))))
       || ![item.usage, item.install, item.usage_note, item.install_note, item.module, item.target]
         .every(value => value == null || typeof value === "string")
       || (item.evidence != null && (!isText(item.evidence.label) || !isText(item.evidence.scope)
@@ -56,9 +59,26 @@ export function readIndex(index) {
         || !/^[a-f0-9]{64}$/i.test(item.artifact.sha256)))) {
       throw new Error("Invalid or duplicate package entry.");
     }
-    byId.set(item.id, { ...item, catalog: catalogFor(index, item) });
+    byId.set(item.id, { ...item, guides: item.guides ?? [], indirect: item.indirect ?? [], catalog: catalogFor(index, item) });
   }
   return byId;
+}
+
+export function inventoryText(packages) {
+  const entries = Array.from(packages.values());
+  const exports = entries.filter(item => item.module);
+  const modules = new Set(exports.map(item => item.module));
+  const tools = entries.filter(item => item.kind === "tool");
+  const count = (n, noun) => n + " " + noun + (n === 1 ? "" : "s");
+  const parts = [];
+  if (exports.length) parts.push(count(exports.length, "export") + " from " + count(modules.size, "module"));
+  if (tools.length) parts.push(count(tools.length, "developer tool"));
+  return parts.join("  ·  ");
+}
+
+export function consumers(packages, item, field) {
+  return Array.from(packages.values()).filter(other => other.module === item.module &&
+    other.version === item.version && other[field].includes(item.id)).map(other => other.id);
 }
 
 export function routeFor(hash) {
