@@ -11,7 +11,7 @@ python3 -B - "$base" <<'PY'
 import hashlib, json, sys
 from pathlib import Path
 hashes = json.loads(Path("MODULE.bazel.lock").read_bytes())["registryFileHashes"]
-for name, version in [("rattlestack_core", "0.2.0"), ("sample_data", "1.0.0")]:
+for name, version in [("rattlestack_core", "0.3.0"), ("sample_data", "1.0.0")]:
     url = f"{sys.argv[1]}/modules/{name}/{version}/"
     for file in ("MODULE.bazel", "source.json"):
         published = Path("../../public/modules") / name / version / file

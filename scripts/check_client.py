@@ -1,5 +1,6 @@
 """Smoke-test public selectors with an installed client. Never invoke a compiler."""
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 import subprocess
@@ -17,6 +18,38 @@ def run(cwd, *args):
     return result.stdout
 
 
+def release_cases(doc):
+    """Exercise every advertised pin, including earlier versions of a current export."""
+    cards = {row["id"]: row for row in doc["packages"]}
+    for row in doc["packages"]:
+        if row["kind"] == "tool":
+            yield row, row["version"]
+    for module, item in sorted(doc["modules"].items()):
+        for version, release in sorted(item["versions"].items()):
+            if version in item["yanked"]:
+                continue
+            for name in release["exports"]:
+                uid = item["short"] + "-" + name.replace("_", "-")
+                row = cards[uid]
+                require(row["module"] == module and row["name"] == name, "Unstable listing identity")
+                yield row, version
+
+
+def pinned_closure(index, doc, card, version):
+    module = card["module"]
+    record = doc["modules"][module]["versions"][version]
+    contents = (index.parent / "modules" / module / version / "catalog.json").read_bytes()
+    require(sha256(contents).hexdigest() == record["catalog_sha256"], "Catalog digest drift")
+    catalog = json.loads(contents)
+    closure, pending = set(), [card["name"]]
+    while pending:
+        name = pending.pop()
+        if name not in closure:
+            closure.add(name)
+            pending.extend(catalog["libraries"][name]["uses"])
+    return catalog["sha256"], sorted(closure)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("index", type=Path)
@@ -24,15 +57,18 @@ def main():
     index = args.index.resolve()
     doc = json.loads(index.read_bytes())
     count = 0
-    for card in doc["packages"]:
-        selector = card["id"] + "@" + card["version"]
+    for card, version in release_cases(doc):
+        selector = card["id"] + "@" + version
         with TemporaryDirectory() as root:
             cmd = ["rattle-stack", "--index", str(index)]
             result = json.loads(run(root, *cmd, "show", selector, "--json"))
             require(result["source"] == card["source"], "Wrong author link")
             if card["kind"] == "tool":
                 continue
-            require(result["sha256"] == card["artifact"]["sha256"], "Wrong archive")
+            digest, closure = pinned_closure(index, doc, card, version)
+            require(result["sha256"] == digest and result["version"] == version, "Wrong release")
+            if version == card["version"]:
+                require(digest == card["artifact"]["sha256"], "Wrong archive on package page")
             # Derive a fresh demo name from generated instructions without executing them.
             name = card["install"].splitlines()[1].split()[2]
             require(name.isidentifier(), "Invalid project name")
@@ -40,14 +76,15 @@ def main():
             project = Path(root) / name
             lock = json.loads(run(project, "rattle-stack", "lock", "--check", "--json"))
             require(lock["direct"] == [card["name"]], "Wrong direct dependency")
-            require(lock["closure"] == result["closure"], "Wrong dependency closure")
+            require(lock["closure"] == result["closure"] == closure, "Wrong dependency closure")
+            require(lock["version"] == version and lock["sha256"] == digest, "Incorrect lock pin")
             checked = json.loads(run(project, *cmd, "audit", "--json"))
             require([p["status"] for p in checked["packages"]] == ["matched"], "Unmatched pin")
             preview = json.loads(run(project, "rattle-stack", "check", "--dry-run", "--json"))
             require(preview["status"] == "dry_run", "Build preview failed")
             count += 1
             print(f"{selector} · exact pin, graph, audit and build preview passed")
-    print(f"Checked {count} library exports without executing their build rules.")
+    print(f"Checked {count} active export and version combinations without executing build rules.")
 
 
 if __name__ == "__main__":

@@ -68,3 +68,16 @@ jobs:
     steps:
       - id: publish
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+
+  verify-live:
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare the deployed pages, release records and offline snapshot
+        run: python3 -B scripts/check_live.py

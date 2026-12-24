@@ -80,4 +80,8 @@ python3 -m http.server --bind 127.0.0.1 --directory public 8080
 
 The fourth command requires the installed RattleStack CLI. Open [the local directory](http://127.0.0.1:8080/). To see how a client works offline, run `rattle-stack --index public/index.json search` in another terminal.
 
+The client check creates a temporary project for every active version of every listed export. It checks the exact archive digest and the full dependency tree against that version's catalog. No submitted package gets compiled.
+
+After deployment, `python3 -B scripts/check_live.py` compares the public site, package pages, catalog records and offline ZIP with a fresh build of the same commit. Use the deployed commit for this check. The [standalone consumer](examples/packet/) separately builds two reviewed packages from the live registry and repeats the build with a frozen lock.
+
 RattleStack is an independent project. [Rattle](https://github.com/anthropics/rattle) is an unaudited research preview. Registry code is [Apache-2.0](LICENSE). Authors retain their own licenses and control of their releases.

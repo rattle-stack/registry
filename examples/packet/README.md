@@ -1,6 +1,6 @@
 # Decode the same three bytes two ways
 
-Imagine a packet starts with the three bytes `00 01 02`, most significant first. Its length is 258. The [sample packet reader](https://github.com/rattle-stack/tools/tree/rattle-init-v0.3.0/init/examples/sample_data) reads the full 24-bit field. The [Core byte library](https://github.com/rattle-stack/core/tree/v0.2.0/bytes) reads just the first two, and the caller multiplies that prefix by 256 and adds the last byte.
+Imagine a packet starts with the three bytes `00 01 02`, most significant first. Its length is 258. The [sample packet reader](https://github.com/rattle-stack/tools/tree/rattle-init-v0.3.0/init/examples/sample_data) reads the full 24-bit field. The [Core byte library](https://github.com/rattle-stack/core/tree/v0.3.0/bytes) reads just the first two, and the caller multiplies that prefix by 256 and adds the last byte.
 
 The [caller](src/lib.rt) requires both answers to agree for **every** possible combination of three bytes. The [negative control](wrong/src/lib.rt) reverses the first two arguments. It still returns a number that fits, but for the example above its result is 65,538. A range check alone would miss that error.
 
