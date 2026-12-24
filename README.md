@@ -30,11 +30,19 @@ The packet reader depends on the byte library. The other Core targets stay outsi
 
 ## Try a game replay
 
-Use [Mothlight Vault](https://github.com/rattle-stack/tools/blob/rattle-init-v0.5.0/init/MACHINE.md) to reproduce a second reward from an empty chest. Compare the recorded turns with the intended rules, then inspect the generated Rattle model. The check covers those turns and rules.
+With the installer above, one command replays a game that pays a reward twice.
+
+```sh
+rattle-stack demo
+```
+
+It reads four recorded moves from two versions of [Mothlight Vault](https://github.com/rattle-stack/tools/blob/rattle-init-v0.5.0/init/MACHINE.md) and shows the shortest replay of the second payment. Compare the recorded turns with the intended rules, then inspect the generated Rattle model. The check covers those turns and rules. No game code, compiler or model runs.
+
+To let a coding assistant read a project you have chosen, see the [MCP guide](https://github.com/rattle-stack/tools/blob/rattle-init-v0.5.0/init/MCP.md). It offers ten read-only tools over stdio after `python3 -m pip install "rattle-init[mcp]==0.5.0"`.
 
 ## Search offline
 
-For the earlier 0.4.0 walkthrough, get the [offline starter kit](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.4.0/RattleStack-Starter-0.4.0.zip) and [its checksum](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.4.0/RattleStack-Starter-0.4.0.zip.sha256). It includes the released Python packages, a working two-module example and the VS Code extension.
+For a complete walkthrough without a network connection, get the [offline starter kit](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.5.0/RattleStack-Starter-0.5.0.zip) and [its checksum](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.5.0/RattleStack-Starter-0.5.0.zip.sha256). It includes the released Python packages, the game replay, a working two-module example, a saved copy of this registry and the VS Code extension. The [0.4.0 kit](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.4.0/RattleStack-Starter-0.4.0.zip) remains available.
 
 Download the [index snapshot](https://rattle-stack.github.io/registry/registry-snapshot.zip) and its [checksum](https://rattle-stack.github.io/registry/registry-snapshot.zip.sha256). Check the digest before unpacking it. From the directory where you unpacked it, run the following.
 
