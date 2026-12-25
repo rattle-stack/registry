@@ -19,7 +19,7 @@ In a Python 3.11+ virtual environment, try a packet reader without installing a 
 python3 -m pip install "rattle-init==0.6.0"
 rattle-stack search packet
 rattle-stack show core-binary
-rattle-stack new packets --with core-binary@0.3.0
+rattle-stack new packets --with core-binary@0.4.1
 cd packets
 rattle-stack why bytes
 rattle-stack audit
@@ -65,10 +65,10 @@ common --registry=https://bcr.bazel.build
 Keep your existing Rattle toolchain override. Add this dependency to the root `MODULE.bazel`.
 
 ```starlark
-bazel_dep(name = "rattlestack_core", version = "0.3.0")
+bazel_dep(name = "rattlestack_core", version = "0.4.1")
 ```
 
-Then add `"@rattlestack_core//binary:stack_binary"` to your target's `deps`. Review the [pinned inputs](https://rattle-stack.github.io/registry/modules/rattlestack_core/0.3.0/source.json) before building, and commit the resulting Bazel lock. The Rattle compiler has its own [setup requirements](https://github.com/rattle-stack/core#build-and-check).
+Then add `"@rattlestack_core//binary:stack_binary"` to your target's `deps`. Review the [pinned inputs](https://rattle-stack.github.io/registry/modules/rattlestack_core/0.4.1/source.json) before building, and commit the resulting Bazel lock. The Rattle compiler has its own [setup requirements](https://github.com/rattle-stack/core#build-and-check).
 
 ## How the registry works
 

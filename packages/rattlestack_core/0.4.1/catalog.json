@@ -1,0 +1,264 @@
+{
+  "schema": "rattlestack-core/1",
+  "module": "rattlestack_core",
+  "version": "0.4.1",
+  "url": "https://github.com/rattle-stack/core/releases/download/v0.4.1/rattlestack-core-0.4.1.zip",
+  "strip_prefix": "rattlestack-core-0.4.1",
+  "sha256": "3d76fd372c73d4ada7ac3a825b23575b22af8dc8d7d5c7d8435ad4ae163e3875",
+  "libraries": {
+    "ascii": {
+      "crate": "stack_ascii",
+      "label": "@rattlestack_core//ascii:stack_ascii",
+      "uses": []
+    },
+    "base64": {
+      "crate": "stack_base64",
+      "label": "@rattlestack_core//base64:stack_base64",
+      "uses": []
+    },
+    "binary": {
+      "crate": "stack_binary",
+      "label": "@rattlestack_core//binary:stack_binary",
+      "uses": [
+        "bytes"
+      ]
+    },
+    "bits": {
+      "crate": "stack_bits",
+      "label": "@rattlestack_core//bits:stack_bits",
+      "uses": []
+    },
+    "bytes": {
+      "crate": "stack_bytes",
+      "label": "@rattlestack_core//bytes:stack_bytes",
+      "uses": []
+    },
+    "calendar": {
+      "crate": "stack_calendar",
+      "label": "@rattlestack_core//calendar:stack_calendar",
+      "uses": []
+    },
+    "checksum": {
+      "crate": "stack_checksum",
+      "label": "@rattlestack_core//checksum:stack_checksum",
+      "uses": []
+    },
+    "crc": {
+      "crate": "stack_crc",
+      "label": "@rattlestack_core//crc:stack_crc",
+      "uses": []
+    },
+    "frames": {
+      "crate": "stack_frames",
+      "label": "@rattlestack_core//frames:stack_frames",
+      "uses": [
+        "binary"
+      ]
+    },
+    "hex": {
+      "crate": "stack_hex",
+      "label": "@rattlestack_core//hex:stack_hex",
+      "uses": []
+    },
+    "inverse": {
+      "crate": "stack_inverse",
+      "label": "@rattlestack_core//inverse:stack_inverse",
+      "uses": [
+        "numbers"
+      ]
+    },
+    "linear": {
+      "crate": "stack_linear",
+      "label": "@rattlestack_core//linear:stack_linear",
+      "uses": [
+        "math"
+      ]
+    },
+    "math": {
+      "crate": "stack_math",
+      "label": "@rattlestack_core//math:stack_math",
+      "uses": []
+    },
+    "matrix": {
+      "crate": "stack_matrix",
+      "label": "@rattlestack_core//matrix:stack_matrix",
+      "uses": [
+        "linear"
+      ]
+    },
+    "numbers": {
+      "crate": "stack_numbers",
+      "label": "@rattlestack_core//numbers:stack_numbers",
+      "uses": []
+    },
+    "queue": {
+      "crate": "stack_queue",
+      "label": "@rattlestack_core//queue:stack_queue",
+      "uses": []
+    },
+    "rle": {
+      "crate": "stack_rle",
+      "label": "@rattlestack_core//rle:stack_rle",
+      "uses": []
+    },
+    "slip": {
+      "crate": "stack_slip",
+      "label": "@rattlestack_core//slip:stack_slip",
+      "uses": []
+    },
+    "spans": {
+      "crate": "stack_spans",
+      "label": "@rattlestack_core//spans:stack_spans",
+      "uses": []
+    },
+    "text": {
+      "crate": "stack_text",
+      "label": "@rattlestack_core//text:stack_text",
+      "uses": []
+    },
+    "varint": {
+      "crate": "stack_varint",
+      "label": "@rattlestack_core//varint:stack_varint",
+      "uses": []
+    }
+  },
+  "files": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "MODULE.bazel": "f49dbcfa02377aa54deaa29a8843a52bae2fdc952fc6b219304943dbe67616a8",
+    "NOTICE": "47f21b335894439704116dd9fb48fc1c310ec63849d9f7af24825dfa3aadd77d",
+    "ascii/BUILD.bazel": "159361d62ca8d3d3033b55f890e34b4463955c190fcbdaa78becf8da8dac79fc",
+    "ascii/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "ascii/src/lib.rt": "a1c4587594c7020838de4aea974ac4d378947a52183857e04cba53584a264016",
+    "base64/BUILD.bazel": "9046fcd4879fe5a727faf132cf3ad6fb2bb9c94906b7f38d78a020600e1c7f89",
+    "base64/lemmas/Canonical.antt": "38c799e2342937484037aa6e14667ee7e49db8da56ce0aa8c624582e241ee112",
+    "base64/lemmas/Examples.antt": "7a80254684a7b99c09489d9d046bab24a4019eebc607dfbb1c8d6a577930e8d7",
+    "base64/lemmas/RoundTrip.antt": "e3cfd404f567471bb38ca23f18dd75626f50b3cfff1e4cca355d688887eb0468",
+    "base64/proofs/Invariants.antt": "927da06a29e465c52712b5bceeec199f366529840af4b05905b349a432f670ad",
+    "base64/proofs/Lib.antt": "db9cb6b4bd31e5f3251c3a9def7cd95b0656fae498dc714bc4f9a565697d16be",
+    "base64/proofs/Steps.antt": "8cb43f06498ae08fca4799613b042d7f98c2a3f38cdb4d238b12f2ecebb29306",
+    "base64/specs/Defs.antt": "34f8b35cb924db39ff3a30ce1892add49db59ba0e02df8ec58c6ec0fb55eaf3b",
+    "base64/specs/Lemmas.antt": "7c4bf4cd1f512c519c8086977d1e4ccfc8949b79a7d2cc34310f9f39ffa6e43a",
+    "base64/specs/Lib.antt": "ed4b6e8bd4a8b1f5cf3b7a1b121c2390832aaccdac9f89e4db5a1a22e02e8b35",
+    "base64/src/lib.rt": "c5bbd622966bd3f6b51dda36a97a12029ecef83690e8afe92987d9a54ae3c875",
+    "binary/BUILD.bazel": "8f84c73a15a3ff4a14ae1061507a95491650ca2962ee171bccde96422c98c61a",
+    "binary/proofs/Lib.antt": "47b08f64cc31dc0cada3ead611e3967764c6bdbef705211015d5f0de5f78c9a1",
+    "binary/src/lib.rt": "c63ffb9cef616b669f55287dc2d114c7879780c39272a9ca04098a17946a1f4b",
+    "bits/BUILD.bazel": "1901ccd75c750843f0dd37a36de6b9ca45cfadae210644a46ab60c5a32249db5",
+    "bits/proofs/Lib.antt": "daa5d0f6aaaeb8c1bd5a60908eb6bfab54789e4edba4605e7bc0961ca07a9c67",
+    "bits/specs/Lib.antt": "ad219b90b58f26df29dda7f76ce6bf9cc2df1ab01fec98b67f0267e328937e07",
+    "bits/src/lib.rt": "7a73188a4d6cf49045decca91316b28aaf8260d16b9532d0d6d5c914dd1d9965",
+    "bytes/BUILD.bazel": "8e1ba2d867952c3d08ee298d2c9de7b868a68b0190967e73161a49872ef8921a",
+    "bytes/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "bytes/src/lib.rt": "d0bc8cb3b8bd8d4888e282f53b29c5c7a622daa60c956061bc003e1db621d8c4",
+    "calendar/BUILD.bazel": "2ed4d83f8fa8740a9976f0615aaab0718f9920dc1821fa019b65f2802e81f5f9",
+    "calendar/lemmas/Days.antt": "880c19941d09cfe328bda02e953afd98c6e6b83b8ef401205a757a263f7f352b",
+    "calendar/lemmas/Weekdays.antt": "8f9acd2b4d7dec4d1b104d8db3a48d124ff96e8983e6fa04e8ffb99c6c7d8d85",
+    "calendar/lemmas/Years.antt": "ec7ea53446b2d38c588afa4bb544c0e31da47481a60cb9f74f0615e6a7631ac7",
+    "calendar/proofs/Lib.antt": "d0e991a4f69cc2fe5a4bfa65117f6117d2cbe7c50d958ee7c30eb63f29e15c4b",
+    "calendar/specs/Defs.antt": "8233dff3b831249a187a8dddf70f4a3056f920d7676d9e2f46551e9f32ac0f89",
+    "calendar/specs/Lemmas.antt": "f0a1f5ef0ded9bcdc465acd2dc299537f47c2bc78c802a995cb72cf8e3c102a6",
+    "calendar/specs/Lib.antt": "a94e3ed12841ea67d7b8eece30726553c6ca84a32a3ec203235e645f15fb5355",
+    "calendar/src/lib.rt": "97db965b30b5826b5115a5316497a5de69d46399bc4f998f23aeeae7ec9a2b5b",
+    "checksum/BUILD.bazel": "c6e4e9f67aa5b382446160d4fb0d646a989de68f6940b8ab4412bbee8b9b5528",
+    "checksum/lemmas/Adler.antt": "b76e9f6722d833afe68b01d0a4fc65446a55799e87c2e7c4fb16200563556214",
+    "checksum/lemmas/Fletcher.antt": "f66c59b38e6c9b67fbbaa666eb4355469cca5e11636b36e61bdc19c218a62970",
+    "checksum/lemmas/Internet.antt": "62c30600666a53ad942865f3d514c2166f9ab84f21304c64a49438813e215506",
+    "checksum/lemmas/Sums.antt": "7fb040fb91f6c6d46f85d7afa40881742b01751a72750856427458f726236bdf",
+    "checksum/proofs/Invariants.antt": "bf535f5bb37933500f51923addd8df9f64a6b8835da0f5aab6dd51d4778e057b",
+    "checksum/proofs/Lib.antt": "032d8d7ecf9cbf9e4b3b33a856570967d352fc2b7255eb9c98f0cec9f6738368",
+    "checksum/specs/Defs.antt": "59ab8888fe0a5a3cf3eb9b7e72d3976157561a8565663da73156fb7e37dd17b1",
+    "checksum/specs/Lemmas.antt": "2b7e468af3fc813a5146df4353bc68d653435d5fda8a6aaa1a6c9f74e6f9f415",
+    "checksum/specs/Lib.antt": "c1df76eee9bab3701cac61f328bda8b539328cd814f4eb4f7930a9a3fea5b804",
+    "checksum/src/lib.rt": "8b79606cfc087e7b1ca9ca1588eb8fbbaede139b2ef0e91222a36c75a2ff64d3",
+    "crc/BUILD.bazel": "f492bbb080b881cfc09902faed5f63419e648a6ce9939aafe497ad876e813631",
+    "crc/lemmas/Append.antt": "fd3a940eba05b31367210f9dbd7a4516071a7f07a4971cc3b29816c87661af37",
+    "crc/lemmas/Check.antt": "e00ed36c2d44e2d05e1d2447973d0ff294cd6cbc3e61b0aa88b3083469949c32",
+    "crc/lemmas/Nibble.antt": "aedeb34d213674631624a22fdce78d9561ae2e344e269d973c015616bb6262ea",
+    "crc/proofs/Invariants.antt": "ea3a4ab3f52784e7344c1f58a6f59ea0722425591149207071f38dcae9ba53e8",
+    "crc/proofs/Lib.antt": "87ecd5d3425562e8f2793ff800f24c198c9787fc611b7a8b4ce6e69e0c0ab2d5",
+    "crc/specs/Defs.antt": "6ff759aa26a385863498b6cd8463e3c7b79e14ddb669d5688d2acb3e86ac93f5",
+    "crc/specs/Lemmas.antt": "048cc1fe4df891d33c39550b767070678aab19c23e3f8fbc5b870b8ff2f621b5",
+    "crc/specs/Lib.antt": "c65ec7eae48cc5577dedab7147224b84f8a421d54d43516e9979fd3fd56e7bd5",
+    "crc/src/lib.rt": "8fc77995c65119d69e94d5cec43bddf14f7918d756949a2cc0f56b21e939dcd5",
+    "frames/BUILD.bazel": "c01c9054ac6651f45e4e5a74484e53518b8076491d1f8bf53efa1fa03b45f881",
+    "frames/proofs/Lib.antt": "179313712617ba3a81a42a02f1c12bc73be2ba906c9281f443ba0fc891591d00",
+    "frames/src/lib.rt": "b8dedd222feefb5fcf0c8dfacdaaadcbea9f33b894921597d72c30420bb646a2",
+    "hex/BUILD.bazel": "925df1962bfefc0e02ecff5150bc811dda7023cf27589669bbb783401d30ceeb",
+    "hex/lemmas/Examples.antt": "94d359e12b52f6a49ae8589cf624f3cdc13e0b745c4ed468fb7b58859447a474",
+    "hex/lemmas/RoundTrip.antt": "bef99835cd1c843dab2a4a3cb0921df0ce1d6373d4cc43577eb8286f4f397b7f",
+    "hex/proofs/Invariants.antt": "62c0ac950b56e3436d6579f0230aabfcfc49b84a652d645468e554f291cac760",
+    "hex/proofs/Lib.antt": "a31dbe584dfb4cd45c8f57aabff09d9919941da156d1088b314cd2174ec66cef",
+    "hex/specs/Defs.antt": "4530d54cd3469423591d342c0e0b091362c7b54e616f4c724f81f61f7746127a",
+    "hex/specs/Lemmas.antt": "7cdf51c5e4b8eb7ac948c8ad412c3dbda14570446274056f73c785e455ddfcf4",
+    "hex/specs/Lib.antt": "2bbc1be4956a8d8b038edd6932c354485f282d74962b1d39fe0935d9c1f07b70",
+    "hex/src/lib.rt": "c26abab815273373fe47aac29a6ff603bb6aa34bd304c9725045a2e9585716ca",
+    "inverse/BUILD.bazel": "34b5279320ea367d5dcdd5511ce1d1a28a7c0006a7fd959aba00f8c7523e3e01",
+    "inverse/lemmas/Euclid.antt": "1ebf2f9033aefeacaf995dfe6c0fb238a1083c4cf8efc181e61d4f2bf0bddf8a",
+    "inverse/lemmas/Step.antt": "6d149276a30c22982937ff41dae321cbc763c0b10f92489b7c7edada4ab85c1b",
+    "inverse/proofs/Invariants.antt": "20e0d2b8a6eae8a4e3ecfdbd1b7e00f0846b6d56393edc459df7b3b870e76746",
+    "inverse/proofs/Lib.antt": "623864163853a4134f9941cfc9b732495f8231a3c57a4a68acee4916475e6170",
+    "inverse/specs/Lemmas.antt": "717c1fcc61d0b347f7b759e6a2c061d2bc1bb523908eac827ecc825bd255ce43",
+    "inverse/specs/Lib.antt": "fd38d6f0926be24e39089166aa9892198aeec1d95fdff438ca3cfdf16adef03b",
+    "inverse/src/lib.rt": "40160f85ec0fc78a8fd60a723448c9ccf84ebb1bef0a236ea3705fb972f3d140",
+    "linear/BUILD.bazel": "a8c99fd20b4e9cd39c4fd101b122ef39eb0e613d9fc4ea45efadc23fdd02bcd6",
+    "linear/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "linear/specs/Lib.antt": "cfdffc4c65d71e49b9545ed5040c5bf618f6e05f1697a59f8c2e8ac1c1b09e1d",
+    "linear/src/lib.rt": "f58c0152bd4f2e310a0dc4271255027dc750e8ffe9b3b9e621740fceb4649fde",
+    "math/BUILD.bazel": "2d7b53568f8d99dad02ac6e578ec444172d8a16442cc5fc1819e6c4ade208913",
+    "math/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "math/specs/Lib.antt": "b12feee2ce63908746ab1068f02541fe9ff2b9a79080da97198f580e51f25987",
+    "math/src/lib.rt": "4caa592c1f19c107d9288b67f3c2765884754d910dc430a0ca9a34ee6c034882",
+    "matrix/BUILD.bazel": "87f46e5952686bd271ebc1ca9cbd2b56cb6709d5555b8db7b1f58d9d65d247dc",
+    "matrix/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "matrix/src/lib.rt": "65b02d8749764946fb22e080ccaa8cd94110a7088df62b17bcb846aeea8be4d4",
+    "numbers/BUILD.bazel": "b3177523ec73eb365e7a656fae4d2c7953847e3a66b2dd4d8f83a2741d50d2ff",
+    "numbers/lemmas/Bezout.antt": "30f856a2fead3f1acb28d13dd36a7067b16336ba3be3685dbb918f06e6844b4f",
+    "numbers/lemmas/BezoutRight.antt": "1ee5a0a1a7fa635350d0484d620dc7b08010390baacd5841d536a439c4ad1771",
+    "numbers/lemmas/Coprime.antt": "130d512672dd9655117de108dea605de4a30878e0ec35969ebdf405787fe78ba",
+    "numbers/lemmas/Gcd.antt": "7244f9c62ab1e808b1843e9894030b8faf6ab9e247dd2fa9c5712e301ba02e3d",
+    "numbers/lemmas/GcdBasics.antt": "ea396c068768a58a62c78dede8690ccad525993f50370de1a0194fe554f735c9",
+    "numbers/lemmas/GcdMul.antt": "c64c287dca9f581fdf207fe789b1b6e5df6644c13a03d1c36565c3e0c7d57c8f",
+    "numbers/lemmas/GcdUnique.antt": "e3cc4f358e8ff0b5725b5db09135557a9ac667e8bd2b24ad24fdaa27ef1c0b7b",
+    "numbers/lemmas/Inverse.antt": "63e446574116148d4cc92005e0c377bbd22fd6730eddd773d4079104939440ac",
+    "numbers/lemmas/Lcm.antt": "97022480f3ef571aa4f5a1b445b602f55543e0518433c63fb33efebd8b7e01bb",
+    "numbers/lemmas/LcmLeast.antt": "4456466fe76df9e96d90369c9d3b3432dcfc525f89b2b8b140c593ccf9fefd03",
+    "numbers/proofs/Invariants.antt": "908f6e8bbd03e2bf670a8f9d8f013b6068123f7ecd1d6b5a873fcab1a5b76bf7",
+    "numbers/proofs/Lib.antt": "86675e896dcc63c3e18a9f5e8e298d3519b8bb5d5482a4e432364922738ecdbd",
+    "numbers/specs/Defs.antt": "4b8dbd68122ebc93d4e7a6e4b4d28124e59a3e3eecb6ff58cd5a092a10e15814",
+    "numbers/specs/Lemmas.antt": "112bf8871b623f25c7aface23fb3f1ba77abe4c8f7f504c51d573b5d9f4a48f6",
+    "numbers/specs/Lib.antt": "670a89378b5ac38d9d0f876f2dd8a1524c7a4e9b224f62d50a3ac4cc4b2de1dc",
+    "numbers/src/lib.rt": "8df8d6eee8551202ea7f22fee5238c2987a3b3c78461625f4944948c47584d0a",
+    "queue/BUILD.bazel": "83764d4c0945f169f5da1dc8de6a37495f487834941e318aeae539ff818e9be4",
+    "queue/proofs/Lib.antt": "179313712617ba3a81a42a02f1c12bc73be2ba906c9281f443ba0fc891591d00",
+    "queue/src/lib.rt": "bf900b143d59852852f71eedaccdd50a3caca59efd06247bef0182c5bc99a086",
+    "rle/BUILD.bazel": "37255a134cdd128d2e6469b7d8c471b8666753fd6f78f47b933864dc3ca09455",
+    "rle/proofs/Lib.antt": "47b08f64cc31dc0cada3ead611e3967764c6bdbef705211015d5f0de5f78c9a1",
+    "rle/src/lib.rt": "6b53316e16835bab35000b9331a4a7999970ca80cd21f10f9a86338c147b00f1",
+    "slip/BUILD.bazel": "bba7f3f5b67f81d080f601af89b5941fecb21d7896bf3468aee007944770cac8",
+    "slip/lemmas/Framing.antt": "2e96b79e09f96a91fb3333fe39b16c06b5e5737b17b59575366d2d8eaee9cef2",
+    "slip/proofs/Invariants.antt": "226f043d668ffa9ed65950184e3d546a9bcb03fffd2798fd2a78106fae2cba57",
+    "slip/proofs/Lib.antt": "d080669906a295858c078165daaaa0fa8a3cda76fa2c043dbc536522c565ea3d",
+    "slip/proofs/Writes.antt": "721410910e173d2cf5821782a4bca88b3673243d52dbbdf527304712c78843cf",
+    "slip/specs/Defs.antt": "a3e62e1a8fa4fda4745d9525d44f3e95153f37253d41ed66fc4d956b19d0c544",
+    "slip/specs/Lemmas.antt": "57d34c3de00adbebbcd6ea84eb91b584b2ac89ecd300a1ec3f1ddcc3a88d3d74",
+    "slip/specs/Lib.antt": "b3883cb5b104d3068e6248eea009061f55047f0cca92d1d92313b4155ebad6ca",
+    "slip/src/lib.rt": "045762867c08c47441891dd7a6c07e0524afdb080cdad86401bd69755cfcdde3",
+    "spans/BUILD.bazel": "be50dc501e67ed3a5f214256a35ee50091165773bd6145e0209711cea288ebfa",
+    "spans/proofs/Lib.antt": "2424b0c1ff7beb7598c10cd1ad5c12ba502e3e56764f34bdae0fcb9377bf81a4",
+    "spans/src/lib.rt": "a87cd412be6d5408519462780c86e850006604f28dab67b9836e19b4d9c06b28",
+    "text/BUILD.bazel": "6dec7c094df7afcfa72a5e8527c146ce20685e198cb9327f4d737422fdc28a97",
+    "text/proofs/Invariants.antt": "53bf8600d210a3044f6853bc7fa8e19506cb384cf060be8e77dc652087aba87e",
+    "text/proofs/Lib.antt": "179313712617ba3a81a42a02f1c12bc73be2ba906c9281f443ba0fc891591d00",
+    "text/specs/Lib.antt": "ba5dc2afa73dc1c43772f10b3fce741f5f68f427aba5f05fe601f25dc26d3bfb",
+    "text/src/lib.rt": "12d5c7d6f219cad74e14fe0b5b4eb292694b73ca0cb39dc3375d6995b8dc1d6e",
+    "varint/BUILD.bazel": "6ee7afc212d68e96309a8e0f3d3079ba89702b999e081c662cabdbb8a18711c5",
+    "varint/lemmas/Encode.antt": "919c4dec407453dea4caf1f2d08373645178f941ae7982173f475c7a34526809",
+    "varint/lemmas/RoundTrip.antt": "3148a283901e5d9309bafe5e0df76b3c81ab1c79e4254c9f2807b49cff42d687",
+    "varint/proofs/Invariants.antt": "9d789bace733176afca2a1586b8f65dec15e1ce40aa9a3eb30790e4f9822a07f",
+    "varint/proofs/Lib.antt": "a425f355cbb320cb29a77413fd0dbce97c207403e3bceb359df1d0287318639f",
+    "varint/specs/Defs.antt": "bfcfa27ca5e4e44351a4421dcb27e47e37322c34c675df40cf157105ee51d431",
+    "varint/specs/Lemmas.antt": "00d8492cdfd2601aff504956a4aaaa704c5aef0bd878f742e24ffdff59c0269a",
+    "varint/specs/Lib.antt": "5a7751cf1c67e81049c9ec1d2c493ba1b31a8634a11e289cbcdc26701c432a44",
+    "varint/src/lib.rt": "a931bc27e72fbf12a78247fe31c143809ac0e13c7c0a03d2b0f2d2222ec13abc"
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "author": "RattleStack",
+  "author_url": "https://github.com/rattle-stack",
+  "license": "Apache-2.0",
+  "source": "https://github.com/rattle-stack/core",
+  "short": "core",
+  "kind": "library",
+  "evidence": {
+    "label": "Core build record",
+    "url": "https://github.com/rattle-stack/core/actions/runs/51759222474",
+    "scope": "See the linked workflow for the library builds, executable examples and rejected variants. A proof covers the written contracts. Numerical samples are separate tests."
+  },
+  "libraries": {
+    "binary": {
+      "summary": "Read or write 16-bit and 32-bit words in either byte order. A short write leaves the buffer unchanged.",
+      "tags": [
+        "networking",
+        "protocols",
+        "parsing",
+        "endianness",
+        "packet"
+      ],
+      "usage": "use stack_binary::read_u16_be;\nlet packet = [0x12u8, 0x34];\nlet (next, value, ok) = read_u16_be(&packet, 0);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/binary"
+    },
+    "bytes": {
+      "summary": "Encode and decode unsigned 16-bit words from individual bytes in wire order.",
+      "tags": [
+        "encoding",
+        "protocols",
+        "network",
+        "packet"
+      ],
+      "usage": "use stack_bytes::read_be;\nlet port = read_be(0x01, 0xbb);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/bytes"
+    },
+    "linear": {
+      "summary": "Dot products, cross products, lengths and normalization for 2D and 3D vectors.",
+      "tags": [
+        "geometry",
+        "vectors",
+        "math",
+        "graphics"
+      ],
+      "usage": "use stack_linear::normalize2_f32;\nlet point = (f32::from_bits(0x40400000), f32::from_bits(0x40800000));\nlet direction = normalize2_f32(point); // (3, 4) / 5",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/linear"
+    },
+    "math": {
+      "summary": "Compute reciprocal square roots with IEEE edge cases or try the two-step f32 approximation.",
+      "tags": [
+        "numerics",
+        "floats",
+        "inverse-sqrt",
+        "math"
+      ],
+      "usage": "use stack_math::rsqrt_f32;\nlet four = f32::from_bits(0x40800000);\nlet half = rsqrt_f32(four);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/math"
+    },
+    "spans": {
+      "summary": "Take a complete byte range, clip it to bounds or keep the original cursor on short input.",
+      "tags": [
+        "buffers",
+        "ranges",
+        "parsing"
+      ],
+      "usage": "use stack_spans::take_exact;\nlet (next, consumed) = take_exact(0, 4, 8);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/spans"
+    },
+    "ascii": {
+      "summary": "Parse decimal and hexadecimal digits. When a new digit would overflow a number, keep its previous value.",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/ascii",
+      "tags": [
+        "text",
+        "numbers",
+        "ascii",
+        "parsing"
+      ],
+      "usage": "use stack_ascii::push_decimal_u32;\nlet (value, ok) = push_decimal_u32(4, 50); // 42, true"
+    },
+    "text": {
+      "summary": "Decode a UTF-8 scalar, find a delimiter or consume a prefix. A failed read preserves the starting offset.",
+      "tags": [
+        "parsing",
+        "delimiter",
+        "bytes",
+        "prefix",
+        "search",
+        "utf8",
+        "unicode"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/text",
+      "usage": "use stack_text::find_byte;\nlet field = [65u8, 44, 66];\nlet (comma, found) = find_byte(&field, 0, 3, 44); // (1, true)"
+    },
+    "queue": {
+      "summary": "Store bytes in a fixed-size circular queue. Push, pop or inspect a byte without allocating storage.",
+      "tags": [
+        "queue",
+        "buffers",
+        "fifo",
+        "streaming",
+        "ring-buffer"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/queue",
+      "usage": "use stack_queue::peek_byte;\nlet storage = [66u8, 67, 65];\nlet (front, found) = peek_byte(&storage, 2, 3, 0); // (65, true)"
+    },
+    "matrix": {
+      "summary": "Transform 2D vectors with 2×2 matrices. Compose transforms, transpose entries or compute the determinant.",
+      "tags": [
+        "graphics",
+        "vectors",
+        "math",
+        "transforms",
+        "matrix"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/matrix",
+      "usage": "use stack_matrix::transpose2_f32;\nlet m: (f32, f32, f32, f32) = (1.0, 2.0, 3.0, 4.0);\nlet transposed = transpose2_f32(m); // (1, 3, 2, 4)"
+    },
+    "frames": {
+      "summary": "Read or write a two-byte length header. Tell a split frame from an oversized or truncated payload.",
+      "tags": [
+        "streaming",
+        "packet",
+        "networking",
+        "framing",
+        "protocols"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/frames",
+      "usage": "use stack_frames::read_frame;\nlet data = [0u8, 2, 65, 66];\nlet (next, size, status) = read_frame(&data, 0, 64, false); // (4, 2, COMPLETE)"
+    },
+    "rle": {
+      "summary": "Read and write byte runs using a count and a value. Reject incomplete records and zero counts.",
+      "tags": [
+        "compression",
+        "encoding",
+        "bytes",
+        "run-length",
+        "rle"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/rle",
+      "usage": "use stack_rle::read_run;\nlet encoded = [3u8, 65];\nlet (next, count, value, ok) = read_run(&encoded, 0); // (2, 3, 65, true)"
+    },
+    "numbers": {
+      "summary": "Compute the gcd or lcm of machine words. Other crates can import its lemmas on gcd, lcm, coprime numbers and Bezout's identity.",
+      "tags": [
+        "math",
+        "number-theory",
+        "gcd",
+        "lcm",
+        "lemmas",
+        "bezout"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/numbers",
+      "usage": "use stack_numbers::gcd_u64;\nlet g = gcd_u64(48, 180); // 12"
+    },
+    "inverse": {
+      "summary": "Compute a modular inverse for u32 or u64. It is proved correct and unique, and reported absent only when none exists.",
+      "tags": [
+        "math",
+        "number-theory",
+        "modular-inverse",
+        "modular-arithmetic",
+        "euclid"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/inverse",
+      "usage": "use stack_inverse::mod_inverse_u32;\nlet (inverse, found) = mod_inverse_u32(3, 7); // (5, true)"
+    },
+    "checksum": {
+      "summary": "Compute Adler-32, Fletcher-16 or the Internet checksum of RFC 1071 over a byte slice, whole or in pieces.",
+      "tags": [
+        "checksum",
+        "adler32",
+        "fletcher16",
+        "internet-checksum",
+        "networking",
+        "protocols"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/checksum",
+      "usage": "use stack_checksum::adler32;\nlet sum = adler32(b\"Wikipedia\"); // 0x11e60398"
+    },
+    "crc": {
+      "summary": "Compute CRC-32 or CRC-16/CCITT-FALSE over a byte slice, whole or in pieces. CRC-32 also has a 16-entry table version.",
+      "tags": [
+        "crc",
+        "crc32",
+        "crc16",
+        "ccitt",
+        "checksum",
+        "zlib"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/crc",
+      "usage": "use stack_crc::crc32;\nlet check = crc32(b\"123456789\"); // 0xCBF43926"
+    },
+    "hex": {
+      "summary": "Write bytes as lowercase hex text or read hex text of either case into a caller-owned buffer. A failed call writes nothing.",
+      "tags": [
+        "hex",
+        "hexadecimal",
+        "encoding",
+        "decoding",
+        "text",
+        "parsing"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/hex",
+      "usage": "use stack_hex::encode;\nlet mut text = [0u8; 4];\nlet (digits, fits) = encode(&[0xde, 0xad], &mut text); // (4, true), text is \"dead\""
+    },
+    "base64": {
+      "summary": "Encode and decode standard padded Base64 (RFC 4648) in caller-owned buffers. A failed call writes nothing.",
+      "tags": [
+        "base64",
+        "encoding",
+        "decoding",
+        "rfc4648",
+        "text"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/base64",
+      "usage": "use stack_base64::encode;\nlet mut text = [0u8; 8];\nlet (n, ok) = encode(b\"foobar\", &mut text); // (8, true), text is \"Zm9vYmFy\""
+    },
+    "varint": {
+      "summary": "Read or write unsigned LEB128 varints for u32 and u64 at a cursor. A failed call returns the cursor it was given and changes nothing.",
+      "tags": [
+        "varint",
+        "leb128",
+        "protobuf",
+        "encoding",
+        "parsing",
+        "protocols"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/varint",
+      "usage": "use stack_varint::read_u32;\nlet wire = [0xacu8, 0x02];\nlet (next, value, ok) = read_u32(&wire, 0); // (2, 300, true)"
+    },
+    "slip": {
+      "summary": "Write or read one SLIP frame (RFC 1055). A read tells a complete frame from a missing END, a bad escape or a short output.",
+      "tags": [
+        "slip",
+        "framing",
+        "serial",
+        "byte-stuffing",
+        "rfc1055",
+        "protocols"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/slip",
+      "usage": "use stack_slip::encode;\nlet mut wire = [0u8; 3];\nlet (written, ok) = encode(&[0xc0], &mut wire); // (3, true), wire is db dc c0"
+    },
+    "bits": {
+      "summary": "Align a u32 to a power of two, read or change one bit, or extract and insert a bit field. A flag reports a call that failed.",
+      "tags": [
+        "bits",
+        "bit-manipulation",
+        "alignment",
+        "bitfield",
+        "mask"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/bits",
+      "usage": "use stack_bits::extract_bits;\nlet (field, ok) = extract_bits(0xabcd, 4, 8); // (0xbc, true)"
+    },
+    "calendar": {
+      "summary": "Convert Gregorian dates to day numbers and back, and find weekdays, leap years and month lengths. Day numbers cover years 1 to 400000.",
+      "tags": [
+        "calendar",
+        "dates",
+        "gregorian",
+        "leap-year",
+        "weekday"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.4.1/calendar",
+      "usage": "use stack_calendar::days_from_civil;\nlet (number, valid) = days_from_civil(2024, 2, 29); // (738945, true)"
+    }
+  }
+}
