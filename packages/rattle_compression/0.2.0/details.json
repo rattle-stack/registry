@@ -1,0 +1,103 @@
+{
+  "author": "alexvresearch",
+  "author_url": "https://github.com/alexvresearch",
+  "evidence": {
+    "label": "Rebuild from the release",
+    "scope": "RattleStack rebuilt all 8 libraries with the proofs from this ZIP, in a clean project on x86-64 Linux with Rattle 0.1.0. The author notes that compressed size, speed and the optimizer are outside the proofs. A flipped bit in stored Brotli data can pass undetected, since that format has no checksum.",
+    "url": "https://github.com/rattle-stack/registry/actions/runs/52823590198"
+  },
+  "kind": "library",
+  "libraries": {
+    "brotli": {
+      "docs": "https://github.com/alexvresearch/rattle-compression/blob/v0.2.0/compression_brotli/src/lib.rt",
+      "summary": "Write stored Brotli streams, whole or in pieces, and decode a simple subset of compressed blocks.",
+      "tags": [
+        "compression",
+        "brotli",
+        "streaming"
+      ],
+      "usage": "use compression_brotli::{decode_within, encode};\nlet packed = encode(&bytes);\nlet back = decode_within(&packed, 1_000_000);"
+    },
+    "checked": {
+      "docs": "https://github.com/alexvresearch/rattle-compression/blob/v0.2.0/compression_checked/src/lib.rt",
+      "summary": "Decompress under limits, with an error that says why a file was refused: cut short, damaged, too large or followed by extra bytes.",
+      "tags": [
+        "compression",
+        "errors",
+        "limits"
+      ],
+      "usage": "use compression_checked::{Limits, gzip};\nlet result = gzip(&upload, &Limits::output(1_000_000));"
+    },
+    "codecs": {
+      "docs": "https://github.com/alexvresearch/rattle-compression/blob/v0.2.0/compression_codecs/src/lib.rt",
+      "summary": "GZIP, zlib, DEFLATE and Snappy in both directions, with CRC32, CRC32C and Adler-32 checksums.",
+      "tags": [
+        "compression",
+        "gzip",
+        "zlib",
+        "deflate",
+        "snappy",
+        "crc32",
+        "checksum"
+      ],
+      "usage": "use compression_codecs::gzip;\nlet packed = gzip::encode_at(&bytes, 6);\nlet back = gzip::decode_within(&packed, 1_000_000);"
+    },
+    "dictionary": {
+      "docs": "https://github.com/alexvresearch/rattle-compression/blob/v0.2.0/compression_dictionary/src/lib.rt",
+      "summary": "Build a compression dictionary from sample messages, within a size budget.",
+      "tags": [
+        "compression",
+        "dictionary"
+      ],
+      "usage": "use compression_dictionary::train;\nlet dictionary = train(&samples, &sizes, &budget);"
+    },
+    "formats": {
+      "docs": "https://github.com/alexvresearch/rattle-compression/blob/v0.2.0/README.md",
+      "summary": "All formats in one crate: GZIP, zlib, Snappy, LZ4, Zstandard and part of Brotli. Reading back what a writer made gives the input.",
+      "tags": [
+        "compression",
+        "gzip",
+        "zstd",
+        "lz4",
+        "snappy",
+        "zlib"
+      ],
+      "usage": "use compression::{gzip, zstd};\nlet packed = gzip::encode(&log);\nlet back = gzip::decode_within(&packed, 1_000_000);"
+    },
+    "lz4": {
+      "docs": "https://github.com/alexvresearch/rattle-compression/blob/v0.2.0/compression_lz4/src/lib.rt",
+      "summary": "LZ4 blocks and frames in both directions, with a limit on the decoded size.",
+      "tags": [
+        "compression",
+        "lz4",
+        "streaming"
+      ],
+      "usage": "use compression_lz4::{decode_frame_within, encode_frame};\nlet packed = encode_frame(&bytes);\nlet back = decode_frame_within(&packed, 1_000_000);"
+    },
+    "pages": {
+      "docs": "https://github.com/alexvresearch/rattle-compression/blob/v0.2.0/compression_pages/src/lib.rt",
+      "summary": "Decode pages in mixed formats under one memory budget, including the page data of Parquet columns.",
+      "tags": [
+        "compression",
+        "parquet",
+        "pages",
+        "limits"
+      ],
+      "usage": "use compression_pages::{Decoder, Format};\nlet mut decoder = Decoder::new(65_536, 1_000_000);\nlet page = decoder.decode(Format::Zstd, &packed, 4_096);"
+    },
+    "zstd": {
+      "docs": "https://github.com/alexvresearch/rattle-compression/blob/v0.2.0/compression_zstd/src/lib.rt",
+      "summary": "Zstandard frames in both directions, with levels, dictionaries and a limit on the decoded size.",
+      "tags": [
+        "compression",
+        "zstd",
+        "dictionary",
+        "streaming"
+      ],
+      "usage": "use compression_zstd::{decode_within, encode_at};\nlet packed = encode_at(&bytes, 9);\nlet back = decode_within(&packed, 1_000_000);"
+    }
+  },
+  "license": "Apache-2.0",
+  "short": "compression",
+  "source": "https://github.com/alexvresearch/rattle-compression"
+}

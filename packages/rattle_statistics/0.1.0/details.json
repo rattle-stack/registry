@@ -1,0 +1,26 @@
+{
+  "author": "alexvresearch",
+  "author_url": "https://github.com/alexvresearch",
+  "evidence": {
+    "label": "Rebuild from the release",
+    "scope": "RattleStack rebuilt the library with the proofs from this ZIP, in a clean project on x86-64 Linux with Rattle 0.1.0. The author notes that closeness of rounded results to the real ones and the quality of the random numbers are tested or cited, not proved.",
+    "url": "https://github.com/rattle-stack/registry/actions/runs/52823644294"
+  },
+  "kind": "library",
+  "libraries": {
+    "samples": {
+      "docs": "https://github.com/alexvresearch/rattle-statistics/blob/v0.1.0/README.md",
+      "summary": "Summaries, distributions, hypothesis tests, confidence intervals and seeded random numbers for samples of f64 values.",
+      "tags": [
+        "math",
+        "statistics",
+        "distributions",
+        "random"
+      ],
+      "usage": "use statistics::describe::moments;\nuse statistics::intervals::mean_interval;\nlet sample = moments(&[27.0, 25.5, 31.0]).unwrap();\nlet range = mean_interval(&sample, 0.95).unwrap();"
+    }
+  },
+  "license": "Apache-2.0",
+  "short": "statistics",
+  "source": "https://github.com/alexvresearch/rattle-statistics"
+}

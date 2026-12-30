@@ -1,0 +1,27 @@
+{
+  "author": "alexvresearch",
+  "author_url": "https://github.com/alexvresearch",
+  "evidence": {
+    "label": "Rebuild from the release",
+    "scope": "RattleStack rebuilt the library with the proofs from this ZIP, in a clean project on x86-64 Linux with Rattle 0.1.0. The author notes that the index specification does not establish equivalence to an all-pairs join.",
+    "url": "https://github.com/rattle-stack/registry/actions/runs/52823608761"
+  },
+  "kind": "library",
+  "libraries": {
+    "sql": {
+      "docs": "https://github.com/alexvresearch/rattle-query/blob/v0.3.0/README.md",
+      "summary": "Run SQL SELECT queries on in-memory tables: joins, groups, windows, subqueries and ? parameters. Errors give the byte where the problem is.",
+      "tags": [
+        "sql",
+        "query",
+        "tables",
+        "database",
+        "join"
+      ],
+      "usage": "use query::{Column, Table, query};\nlet sales = Table::new(\"sales\", vec![Column::ints(\"cents\", vec![Some(1250), None])]);\nlet report = query(\"SELECT SUM(cents) FROM sales\", &[sales], &[]);"
+    }
+  },
+  "license": "Apache-2.0",
+  "short": "query",
+  "source": "https://github.com/alexvresearch/rattle-query"
+}

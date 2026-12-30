@@ -1,0 +1,41 @@
+{
+  "files": {
+    "BUILD.bazel": "45a88c37355a8a208d094bee1e6dbb66aa609ce4b9ee8af790bc9e4c0f992e68",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "MODULE.bazel": "6f4080ae4fa14b977817d6d36bfb32d7f136ce39a96da30d15fc570c1bfabf6c",
+    "proofs/Bytes.antt": "ca23731e288c6abad9ff142a5bbff0a2d8e57bf184124fc8614c025f7fd538ab",
+    "proofs/Invariants.antt": "66c900ef8ce875d56dd03668d225343b98d70b5d960ba5385fde0bb09c29e7ac",
+    "proofs/Lib.antt": "0316bcc8be0f98dba5fb6cffad06797eeb947d2f7a37369e63f98edb58865750",
+    "proofs/Zones.antt": "0b13982fc0c702533b7f1cbd023ece20be8383a75696b215410788dc172b5dd0",
+    "specs/Bytes.antt": "01dc3cc0c23f7f897889f1471f4734e2beb953ee887e498509f89f450594137e",
+    "specs/Calendar.antt": "128d946b2d161d87060bc73bc47346d735e3fc426fb109c57638dfd21fd32fc5",
+    "specs/Files.antt": "ebf8619728c81722f2a1f6501d34ed7f2dde2944280299fd50ed5c4dcd37fc5a",
+    "specs/Lib.antt": "08dbb8f6ff6a1eed704da88fbc5e0ba94c5ea7a5489054464338bd07756d570c",
+    "specs/Names.antt": "a9cf912f7fa35e52a8077933d51dae08d4860d9f963112cd506a1560cf473ae6",
+    "specs/Rules.antt": "73907f45a12bd50619aff17fd3c7833d49156880ad58acbd2e48f7619f8b9ec2",
+    "specs/Texts.antt": "fb41e5db80fd8982373a5f17f33cab869fe94f9befe1a2ba855530db05a57db0",
+    "specs/Zones.antt": "e93d77406f1fd92f6f1be037782393adbdc48083ef3886ef8a8fd0d118262b2f",
+    "src/bytes.rt": "7c59c0adff3a37fa8a1ff6fcaf1cd329ee4db047fec9357726f6a31f6bdf59cd",
+    "src/calendar.rt": "a1074052fb785bac403ef437f072d0510cd9293cba06a298f9c662cdd86c70a0",
+    "src/data.rt": "9e6cf7facc9e050167557baac7194029b502cc7cada866f8b3681de698e9f51f",
+    "src/file.rt": "c457e0d284a0a9d7b85e1095447b3b79802e76092149cdc035f9d14d657101fc",
+    "src/lib.rt": "41ba90272223ceb73f4d48735150e84704786d6d90abfca62256777278cbcc91",
+    "src/names.rt": "dac8f37833b6e21bfb6a378713c70c69c4551de8f05a358e7b16113d3ac44c81",
+    "src/rule.rt": "421ff5703f346753bc11a1fe7d1dff4b93412c54f4bb58adf5d1d951221f5f75",
+    "src/text.rt": "6a652f98811c6f8e1be8d21942e356338cd0bfd3a584745a8eed9f368d4aeab1",
+    "src/zone.rt": "44c91e952c57b69755073d2b206017af2f0410eaedef4343dc5dc08a63844e07"
+  },
+  "libraries": {
+    "iana": {
+      "crate": "timezones",
+      "label": "@rattle_timezones//:timezones",
+      "uses": []
+    }
+  },
+  "module": "rattle_timezones",
+  "schema": "rattle-catalog/1",
+  "sha256": "2da7ccd34b81393ad51e549ae9787239ca72eef65a2a8f0e15a82127c453ff57",
+  "strip_prefix": "rattle_timezones-0.1.1",
+  "url": "https://github.com/alexvresearch/rattle-timezones/releases/download/v0.1.1/rattle_timezones-0.1.1.zip",
+  "version": "0.1.1"
+}
