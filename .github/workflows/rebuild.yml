@@ -1,0 +1,37 @@
+name: Rebuild a listed library
+run-name: Rebuild ${{ inputs.module }}@${{ inputs.version }}
+on:
+  workflow_dispatch:
+    inputs:
+      module:
+        description: Module name, for example sample_data
+        required: true
+        type: string
+      version:
+        description: Listed version, for example 1.0.0
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare the published ZIP with the listing as data
+        env:
+          MODULE: ${{ inputs.module }}
+        run: python3 -B scripts/check_releases.py --module "$MODULE"
+      - uses: rattle-tools/setup-rattle@d5a03439d1a164d01f1c1e18240df91b64705531
+        with:
+          version: '0.1.0'
+          sha256: 94dc2f19f27feeee0e90350d67dbfc0f532b18d9d28e5c50a3641145bb983963
+          cache: 'false'
+      - name: Rebuild every library and its proofs from a clean project
+        env:
+          MODULE: ${{ inputs.module }}
+          VERSION: ${{ inputs.version }}
+        run: python3 -B scripts/rebuild.py "$MODULE" "$VERSION"

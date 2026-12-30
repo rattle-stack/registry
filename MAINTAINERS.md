@@ -12,7 +12,7 @@ The publisher controls the upstream repository, release and package documentatio
 2. Compare the exact release with the catalog. Start from a trusted copy of the validator. Use `python3 scripts/check_releases.py --root /path/to/candidate --module MODULE`. This checks bytes without installing them. Review the build files and license separately.
 3. Read the example and the public guarantees. Check that the evidence matches this version. A clean build, data-only inspection and a tested proof are different claims. Make the scope visible.
 4. Confirm the CLI can find and lock the export. Review any changes to a dependency graph, known naming conflicts and the effect on existing pins. Test an upgrade separately from a new project.
-5. If a trusted native test is appropriate, use an isolated runner with no secrets or shared writeable caches. Require a passing example and a failing control with the intended diagnostic. Record the exact target and toolchain.
+5. If a trusted native test is appropriate, use an isolated runner with no secrets or shared writeable caches. Require a passing example and a failing control with the intended diagnostic. Record the exact target and toolchain. The [rebuild workflow](https://github.com/rattle-stack/registry/actions/workflows/rebuild.yml) builds every library of one listed release, with its proofs, from a clean project on such a runner. Start it on the submission's branch before merging and link the run as evidence.
 6. After release, check the live listing, direct upstream URL, versioned metadata and a fresh consumer. Do not replace published bytes.
 
 ## Grow the maintainer group
