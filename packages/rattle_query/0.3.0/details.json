@@ -2,9 +2,9 @@
   "author": "alexvresearch",
   "author_url": "https://github.com/alexvresearch",
   "evidence": {
-    "label": "Author's proof coverage",
-    "scope": "The author reports a proved contract for every function. RattleStack has not rebuilt these proofs. The author notes that the index specification does not establish equivalence to an all-pairs join.",
-    "url": "https://github.com/alexvresearch/rattle-query/blob/v0.3.0/CONTRIBUTING.md#proof-coverage"
+    "label": "Rebuild from the release",
+    "scope": "RattleStack rebuilt the library with the proofs from this ZIP, in a clean project on x86-64 Linux with Rattle 0.1.0. The author notes that the index specification does not establish equivalence to an all-pairs join.",
+    "url": "https://github.com/rattle-stack/registry/actions/runs/52823608761"
   },
   "kind": "library",
   "libraries": {

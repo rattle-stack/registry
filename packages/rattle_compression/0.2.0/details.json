@@ -2,9 +2,9 @@
   "author": "alexvresearch",
   "author_url": "https://github.com/alexvresearch",
   "evidence": {
-    "label": "Author's proof coverage",
-    "scope": "The author reports a proved contract for every function. RattleStack has not rebuilt these proofs. The author notes that compressed size, speed and the optimizer are outside the proofs. A flipped bit in stored Brotli data can pass undetected, since that format has no checksum.",
-    "url": "https://github.com/alexvresearch/rattle-compression/blob/v0.2.0/CONTRIBUTING.md#proof-coverage"
+    "label": "Rebuild from the release",
+    "scope": "RattleStack rebuilt all 8 libraries with the proofs from this ZIP, in a clean project on x86-64 Linux with Rattle 0.1.0. The author notes that compressed size, speed and the optimizer are outside the proofs. A flipped bit in stored Brotli data can pass undetected, since that format has no checksum.",
+    "url": "https://github.com/rattle-stack/registry/actions/runs/52823590198"
   },
   "kind": "library",
   "libraries": {
