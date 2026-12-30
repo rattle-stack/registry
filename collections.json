@@ -5,7 +5,7 @@
     "license": "Apache-2.0",
     "id": "rattle-init",
     "name": "rattle-init",
-    "version": "0.7.0",
+    "version": "0.8.0",
     "kind": "tool",
     "summary": "Set up a project with a starter for any Core library, review upgrades and check a game replay. New projects carry instructions for coding agents, and the optional MCP server offers ten read-only tools.",
     "tags": [
@@ -21,39 +21,39 @@
       "claude-code"
     ],
     "source": "https://github.com/rattle-stack/tools",
-    "docs": "https://github.com/rattle-stack/tools/tree/rattle-init-v0.7.0/init",
+    "docs": "https://github.com/rattle-stack/tools/tree/rattle-init-v0.8.0/init",
     "usage": "rattle-stack demo\nrattle-stack setup packets --with frames\ncd packets\nrattle-stack why bytes\nrattle-stack check --dry-run",
-    "install": "python3 -m pip install \"rattle-init==0.7.0\"",
+    "install": "python3 -m pip install \"rattle-init==0.8.0\"",
     "depends": [],
     "evidence": {
       "label": "Tools workflow",
-      "url": "https://github.com/rattle-stack/tools/actions/runs/52799066796",
+      "url": "https://github.com/rattle-stack/tools/actions/runs/52848179498",
       "scope": "The game example compares a finite state model with recorded turns. This does not prove the Python game. Running Rattle requires a separate toolchain."
     },
     "install_note": "Use a Python 3.11+ virtual environment.",
     "usage_note": "The first command replays saved game outcomes. Setup needs a new directory name. The last command previews a build.",
-    "release_url": "https://pypi.org/project/rattle-init/0.7.0/",
+    "release_url": "https://pypi.org/project/rattle-init/0.8.0/",
     "guides": [
       {
         "label": "Set up a project",
-        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.7.0/init/SETUP.md"
+        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.8.0/init/SETUP.md"
       },
       {
         "label": "Check a game replay",
-        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.7.0/init/MACHINE.md"
+        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.8.0/init/MACHINE.md"
       },
       {
         "label": "Preview an upgrade",
-        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.7.0/init/PREVIEW.md"
+        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.8.0/init/PREVIEW.md"
       },
       {
         "label": "Connect an MCP client",
-        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.7.0/init/MCP.md"
+        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.8.0/init/MCP.md"
       }
     ],
     "artifact": {
-      "url": "https://files.pythonhosted.org/packages/71/6b/8f55b6b6efefcf49984dd042b12234b89ba64cc441f3baf6506095ffb65b/rattle_init-0.7.0-py3-none-any.whl",
-      "sha256": "54c21f2f7e95658f52398f8825192dfa581533a088400d6e3eb119a0ff7cb022"
+      "url": "https://files.pythonhosted.org/packages/d7/53/09d6de2f86b7dafc512893a88b978ef401fb39e9ff3bf0a38201eca50f22/rattle_init-0.8.0-py3-none-any.whl",
+      "sha256": "9b6fb8a6ad2874f49333355b8618b128cec90e1a17fd0ed0c430c9b7a289db63"
     }
   },
   {
@@ -62,9 +62,9 @@
     "license": "Apache-2.0",
     "id": "rattle-contracts",
     "name": "rattle-contracts",
-    "version": "0.3.1",
+    "version": "0.4.0",
     "kind": "tool",
-    "summary": "Compare public signatures and find changed preconditions and guarantees before you merge.",
+    "summary": "Compare public signatures, find changed preconditions and guarantees before you merge, and write a Markdown reference of a file's contracts.",
     "tags": [
       "contracts",
       "comparison",
@@ -72,21 +72,21 @@
       "cli"
     ],
     "source": "https://github.com/rattle-stack/tools",
-    "docs": "https://github.com/rattle-stack/tools/tree/rattle-init-v0.5.0/contracts",
-    "usage": "rattle-contracts diff before.rt after.rt",
-    "install": "python3 -m pip install \"rattle-contracts==0.3.1\"",
+    "docs": "https://github.com/rattle-stack/tools/tree/rattle-contracts-v0.4.0/contracts",
+    "usage": "rattle-contracts diff before.rt after.rt\nrattle-contracts markdown src/lib.rt",
+    "install": "python3 -m pip install \"rattle-contracts==0.4.0\"",
     "depends": [],
     "evidence": {
       "label": "Reader release tests",
-      "url": "https://github.com/rattle-stack/tools/actions/runs/51508964885",
+      "url": "https://github.com/rattle-stack/tools/actions/runs/52848179498",
       "scope": "Tests cover incomplete declarations, changed contracts and a caller that loses a guarantee."
     },
     "install_note": "Use a Python 3.11+ virtual environment.",
-    "usage_note": "Pass the two revisions of the same Rattle file.",
-    "release_url": "https://pypi.org/project/rattle-contracts/0.3.1/",
+    "usage_note": "Pass the two revisions of the same Rattle file to diff. The second command prints a reference of one file's public functions.",
+    "release_url": "https://pypi.org/project/rattle-contracts/0.4.0/",
     "artifact": {
-      "url": "https://files.pythonhosted.org/packages/10/ee/6e92f81a88a594fd101462bae7b88a33bbf7be9e9fb3d2445b23acfa0787/rattle_contracts-0.3.1-py3-none-any.whl",
-      "sha256": "f5842253998a88ab66e135877bec74fc177488811e6a7b8ad958ad2c8cc1cb19"
+      "url": "https://files.pythonhosted.org/packages/00/c5/d9177867234e7cc7d5aeeb5256bd823dc8f32fa80d3ffd6c2b76fc5ad45d/rattle_contracts-0.4.0-py3-none-any.whl",
+      "sha256": "818438ba6693f468b1e954ef8edc4bacb866e15d4bda9c1ad426961f21bcff79"
     }
   },
   {
