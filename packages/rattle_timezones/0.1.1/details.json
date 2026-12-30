@@ -1,0 +1,26 @@
+{
+  "author": "alexvresearch",
+  "author_url": "https://github.com/alexvresearch",
+  "evidence": {
+    "label": "Author's proof coverage",
+    "scope": "The author reports a proved contract for every function. RattleStack has not rebuilt these proofs. The author notes that the built-in tables are compared with the IANA files by a test, not by a proof.",
+    "url": "https://github.com/alexvresearch/rattle-timezones/blob/v0.1.1/CONTRIBUTING.md#proof-coverage"
+  },
+  "kind": "library",
+  "libraries": {
+    "iana": {
+      "docs": "https://github.com/alexvresearch/rattle-timezones/blob/v0.1.1/README.md",
+      "summary": "Convert between UTC and local clocks in 597 IANA time zones, with every skipped and repeated hour accounted for.",
+      "tags": [
+        "time",
+        "timezone",
+        "calendar",
+        "dates"
+      ],
+      "usage": "use timezones::{DateTime, Zone};\nlet paris = Zone::named(\"Europe/Paris\").unwrap();\nlet local = DateTime::at(paris.to_local(1782907200).unwrap());"
+    }
+  },
+  "license": "Apache-2.0",
+  "short": "timezones",
+  "source": "https://github.com/alexvresearch/rattle-timezones"
+}
