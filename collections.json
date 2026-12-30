@@ -5,9 +5,9 @@
     "license": "Apache-2.0",
     "id": "rattle-init",
     "name": "rattle-init",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "kind": "tool",
-    "summary": "Set up a project, review upgrades and check a game replay. New projects carry instructions for coding agents, and the optional MCP server offers ten read-only tools.",
+    "summary": "Set up a project with a starter for any Core library, review upgrades and check a game replay. New projects carry instructions for coding agents, and the optional MCP server offers ten read-only tools.",
     "tags": [
       "cli",
       "setup",
@@ -21,39 +21,39 @@
       "claude-code"
     ],
     "source": "https://github.com/rattle-stack/tools",
-    "docs": "https://github.com/rattle-stack/tools/tree/rattle-init-v0.6.0/init",
+    "docs": "https://github.com/rattle-stack/tools/tree/rattle-init-v0.7.0/init",
     "usage": "rattle-stack demo\nrattle-stack setup packets --with frames\ncd packets\nrattle-stack why bytes\nrattle-stack check --dry-run",
-    "install": "python3 -m pip install \"rattle-init==0.6.0\"",
+    "install": "python3 -m pip install \"rattle-init==0.7.0\"",
     "depends": [],
     "evidence": {
       "label": "Tools workflow",
-      "url": "https://github.com/rattle-stack/tools/actions/runs/51601957831",
+      "url": "https://github.com/rattle-stack/tools/actions/runs/52799066796",
       "scope": "The game example compares a finite state model with recorded turns. This does not prove the Python game. Running Rattle requires a separate toolchain."
     },
     "install_note": "Use a Python 3.11+ virtual environment.",
     "usage_note": "The first command replays saved game outcomes. Setup needs a new directory name. The last command previews a build.",
-    "release_url": "https://pypi.org/project/rattle-init/0.6.0/",
+    "release_url": "https://pypi.org/project/rattle-init/0.7.0/",
     "guides": [
       {
         "label": "Set up a project",
-        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.6.0/init/SETUP.md"
+        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.7.0/init/SETUP.md"
       },
       {
         "label": "Check a game replay",
-        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.6.0/init/MACHINE.md"
+        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.7.0/init/MACHINE.md"
       },
       {
         "label": "Preview an upgrade",
-        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.6.0/init/PREVIEW.md"
+        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.7.0/init/PREVIEW.md"
       },
       {
         "label": "Connect an MCP client",
-        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.6.0/init/MCP.md"
+        "url": "https://github.com/rattle-stack/tools/blob/rattle-init-v0.7.0/init/MCP.md"
       }
     ],
     "artifact": {
-      "url": "https://files.pythonhosted.org/packages/05/2d/195a6e5f7d5b0e308f3e077c5ed142fb17fcb48cf5b7ec1bd6541f68b907/rattle_init-0.6.0-py3-none-any.whl",
-      "sha256": "bb90784f98f4faf7a47cf6d6ab92a684e6f050cc14a7fbdb6df2a8efde02a8e3"
+      "url": "https://files.pythonhosted.org/packages/71/6b/8f55b6b6efefcf49984dd042b12234b89ba64cc441f3baf6506095ffb65b/rattle_init-0.7.0-py3-none-any.whl",
+      "sha256": "54c21f2f7e95658f52398f8825192dfa581533a088400d6e3eb119a0ff7cb022"
     }
   },
   {
