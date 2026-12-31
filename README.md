@@ -65,10 +65,10 @@ common --registry=https://bcr.bazel.build
 Keep your existing Rattle toolchain override. Add this dependency to the root `MODULE.bazel`.
 
 ```starlark
-bazel_dep(name = "rattlestack_core", version = "0.6.0")
+bazel_dep(name = "rattlestack_core", version = "0.7.0")
 ```
 
-Then add `"@rattlestack_core//binary:stack_binary"` to your target's `deps`. Review the [pinned inputs](https://rattle-stack.github.io/registry/modules/rattlestack_core/0.6.0/source.json) before building, and commit the resulting Bazel lock. The Rattle compiler has its own [setup requirements](https://github.com/rattle-stack/core#build-and-check).
+Then add `"@rattlestack_core//binary:stack_binary"` to your target's `deps`. Review the [pinned inputs](https://rattle-stack.github.io/registry/modules/rattlestack_core/0.7.0/source.json) before building, and commit the resulting Bazel lock. The Rattle compiler has its own [setup requirements](https://github.com/rattle-stack/core#build-and-check).
 
 ## How the registry works
 
