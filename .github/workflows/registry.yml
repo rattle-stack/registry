@@ -36,7 +36,12 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/cli"
           source "$RUNNER_TEMP/cli/bin/activate"
-          python -m pip --isolated --disable-pip-version-check install --no-deps --only-binary=:all: --require-hashes -r client-requirements.txt
+          # A new release can take minutes to reach every PyPI server.
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            python -m pip --isolated --disable-pip-version-check install --no-deps --only-binary=:all: --require-hashes -r client-requirements.txt && break
+            [ "$attempt" != 10 ] || exit 1
+            sleep 60
+          done
           python -B scripts/check_client.py public/index.json
       - name: Use the base branch's checker for submissions
         if: github.event_name == 'pull_request'
