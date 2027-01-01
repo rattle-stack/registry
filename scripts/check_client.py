@@ -75,7 +75,9 @@ def main():
             run(root, *cmd, "new", name, "--with", selector)
             project = Path(root) / name
             lock = json.loads(run(project, "rattle-stack", "lock", "--check", "--json"))
-            require(lock["direct"] == [card["name"]], "Wrong direct dependency")
+            # A starter may also call what its library is built on: the one for enroll signs in with passkey.
+            direct = lock["direct"]
+            require(card["name"] in direct and set(direct) <= set(closure), f"{selector}: wrong direct dependencies {direct}")
             require(lock["closure"] == result["closure"] == closure, "Wrong dependency closure")
             require(lock["version"] == version and lock["sha256"] == digest, "Incorrect lock pin")
             checked = json.loads(run(project, *cmd, "audit", "--json"))
