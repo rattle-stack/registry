@@ -7,6 +7,10 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 
+# The starters that also call a library on which their own one is not built: the one for p256dh makes its keys with hkdf.
+STARTER_ALSO = {("rattlestack_core", "p256dh"): {"hkdf"}}
+
+
 def require(ok, reason):
     if not ok:
         raise ValueError(reason)
@@ -35,13 +39,13 @@ def release_cases(doc):
                 yield row, version
 
 
-def pinned_closure(index, doc, card, version):
+def pinned_closure(index, doc, card, version, also=()):
     module = card["module"]
     record = doc["modules"][module]["versions"][version]
     contents = (index.parent / "modules" / module / version / "catalog.json").read_bytes()
     require(sha256(contents).hexdigest() == record["catalog_sha256"], "Catalog digest drift")
     catalog = json.loads(contents)
-    closure, pending = set(), [card["name"]]
+    closure, pending = set(), [card["name"], *also]
     while pending:
         name = pending.pop()
         if name not in closure:
@@ -76,9 +80,11 @@ def main():
             project = Path(root) / name
             lock = json.loads(run(project, "rattle-stack", "lock", "--check", "--json"))
             # A starter may also call what its library is built on: the one for enroll signs in with passkey.
-            direct = lock["direct"]
-            require(card["name"] in direct and set(direct) <= set(closure), f"{selector}: wrong direct dependencies {direct}")
-            require(lock["closure"] == result["closure"] == closure, "Wrong dependency closure")
+            direct = set(lock["direct"])
+            also = direct & STARTER_ALSO.get((card["module"], card["name"]), set())
+            require(card["name"] in direct and direct <= {*closure, *also}, f"{selector}: wrong direct dependencies {sorted(direct)}")
+            require(result["closure"] == closure, "Wrong dependency closure")
+            require(lock["closure"] == pinned_closure(index, doc, card, version, also)[1], "Wrong dependency closure in the lock")
             require(lock["version"] == version and lock["sha256"] == digest, "Incorrect lock pin")
             checked = json.loads(run(project, *cmd, "audit", "--json"))
             require([p["status"] for p in checked["packages"]] == ["matched"], "Unmatched pin")
