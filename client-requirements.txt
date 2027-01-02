@@ -1,2 +1,2 @@
 # Keep the tested installer and library quickstart in sync.
-rattle-init==0.21.0 --hash=sha256:62fde23f23add3c4506e3f580303f041faa70d036fa3a1ffefb0f7d11d08cf0d
+rattle-init==0.22.0 --hash=sha256:d13d4166ebfdaedafc675f56971653c8bed7684632a5b836d769d04c01a6e57b
