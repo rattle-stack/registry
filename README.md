@@ -16,10 +16,10 @@ Find Rattle libraries, choose a release and see who maintains it. The registry p
 In a Python 3.11+ virtual environment, try a packet reader without installing a compiler.
 
 ```sh
-python3 -m pip install "rattle-init==0.22.0"
+python3 -m pip install "rattle-init==0.23.0"
 rattle-stack search packet
 rattle-stack show core-binary
-rattle-stack new packets --with core-binary@0.25.0
+rattle-stack new packets --with core-binary@0.26.0
 cd packets
 rattle-stack why bytes
 rattle-stack audit
@@ -36,13 +36,13 @@ With the installer above, one command replays a game that pays a reward twice.
 rattle-stack demo
 ```
 
-It reads four recorded moves from two versions of [Mothlight Vault](https://github.com/rattle-stack/tools/blob/rattle-init-v0.22.0/init/MACHINE.md) and shows the shortest replay of the second payment. Compare the recorded turns with the intended rules, then inspect the generated Rattle model. The check covers those turns and rules. No game code, compiler or model runs.
+It reads four recorded moves from two versions of [Mothlight Vault](https://github.com/rattle-stack/tools/blob/rattle-init-v0.23.0/init/MACHINE.md) and shows the shortest replay of the second payment. Compare the recorded turns with the intended rules, then inspect the generated Rattle model. The check covers those turns and rules. No game code, compiler or model runs.
 
-To let a coding assistant read a project you have chosen, see the [MCP guide](https://github.com/rattle-stack/tools/blob/rattle-init-v0.22.0/init/MCP.md). It offers ten read-only tools over stdio after `python3 -m pip install "rattle-init[mcp]==0.10.0"`.
+To let a coding assistant read a project you have chosen, see the [MCP guide](https://github.com/rattle-stack/tools/blob/rattle-init-v0.23.0/init/MCP.md). It offers ten read-only tools over stdio after `python3 -m pip install "rattle-init[mcp]==0.10.0"`.
 
 ## Search offline
 
-For a complete walkthrough without a network connection, get the [offline starter kit](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.22.0/RattleStack-Starter-0.22.0.zip) and [its checksum](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.22.0/RattleStack-Starter-0.22.0.zip.sha256). It includes the released Python packages, the game replay, a working two-module example, a saved copy of this registry and the VS Code extension. The [0.5.0 kit](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.5.0/RattleStack-Starter-0.5.0.zip) remains available.
+For a complete walkthrough without a network connection, get the [offline starter kit](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.23.0/RattleStack-Starter-0.23.0.zip) and [its checksum](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.23.0/RattleStack-Starter-0.23.0.zip.sha256). It includes the released Python packages, the game replay, a working two-module example, a saved copy of this registry and the VS Code extension. The [0.5.0 kit](https://github.com/rattle-stack/tools/releases/download/rattle-init-v0.5.0/RattleStack-Starter-0.5.0.zip) remains available.
 
 Download the [index snapshot](https://rattle-stack.github.io/registry/registry-snapshot.zip) and its [checksum](https://rattle-stack.github.io/registry/registry-snapshot.zip.sha256). Check the digest before unpacking it. From the directory where you unpacked it, run the following.
 
