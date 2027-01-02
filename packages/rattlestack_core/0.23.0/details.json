@@ -1,0 +1,957 @@
+{
+  "author": "RattleStack",
+  "author_url": "https://github.com/rattle-stack",
+  "license": "Apache-2.0",
+  "source": "https://github.com/rattle-stack/core",
+  "short": "core",
+  "kind": "library",
+  "evidence": {
+    "label": "Core build record",
+    "url": "https://github.com/rattle-stack/core/actions/runs/53236999053",
+    "scope": "See the linked workflow for the library builds, executable examples and rejected variants. A proof covers the written contracts. Numerical samples are separate tests."
+  },
+  "libraries": {
+    "aead": {
+      "summary": "ChaCha20-Poly1305 encryption with a tag. Opening is proved to accept exactly the right tag, and to give the message back.",
+      "tags": [
+        "cryptography",
+        "encryption",
+        "aead",
+        "chacha20-poly1305",
+        "rfc8439"
+      ],
+      "usage": "use stack_aead::{open, seal};\nlet (tag, sealed) = seal(&key, &nonce, header, &mut data);\nlet ok = open(&key, &nonce, header, &mut data, &tag);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/aead"
+    },
+    "aesgcm": {
+      "summary": "Encrypt and authenticate with AES-256-GCM or AES-128-GCM, computed without tables.",
+      "tags": [
+        "cryptography",
+        "encryption",
+        "aead",
+        "aes",
+        "aes-gcm",
+        "authentication"
+      ],
+      "usage": "use stack_aesgcm::{open_256, seal_256};\nlet (tag, sealed) = seal_256(&key, &nonce, header, &mut data);\n// The receiver: open_256(&key, &nonce, header, &mut data, &tag) is true only for the right tag.",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/aesgcm"
+    },
+    "age": {
+      "summary": "The X25519 part of the age file format: read keys, open or write a header, and decrypt or encrypt the payload chunk by chunk.",
+      "tags": [
+        "cryptography",
+        "age",
+        "decryption",
+        "encryption",
+        "file"
+      ],
+      "usage": "use stack_age::{open_chunk, open_header, parse_identity, payload_key};\nlet Some(secret) = parse_identity(identity_text) else { return false; };\nlet Some(header) = open_header(&secret, file) else { return false; };\nlet key = payload_key(&header.key, &nonce); // the 16 bytes at header.size\nif !open_chunk(&key, 0, is_last, chunk, &tag) { return false; }",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/age"
+    },
+    "agepass": {
+      "summary": "Read and write the headers of age files with a passphrase. What it writes is proved to open again with the same passphrase.",
+      "tags": [
+        "cryptography",
+        "age",
+        "passphrase",
+        "encryption",
+        "file"
+      ],
+      "usage": "use stack_agepass::{Opened, open_header};\n// `memory` needs memory_words(log_n) words. 20 is the limit to the cost of a stranger's file.\nlet Opened::Key(header) = open_header(passphrase, 20, memory, file) else { return false; };\n// header.key goes to stack_age::payload_key, and the payload starts at header.size.",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/agepass"
+    },
+    "argon2": {
+      "summary": "Turn a password into a key or a password hash with Argon2id, proved equal to RFC 9106. You bring the memory.",
+      "tags": [
+        "cryptography",
+        "password",
+        "argon2",
+        "kdf",
+        "hash"
+      ],
+      "usage": "use stack_argon2::argon2id;\n// memory_words(1024, 1) is Some(131072), which is 1 MiB. Use much more for real passwords.\nargon2id(password, salt, &[], &[], 1024, 3, 1, &mut memory, &mut tag)",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/argon2"
+    },
+    "ascii": {
+      "summary": "Parse decimal and hexadecimal digits. When a new digit would overflow a number, keep its previous value.",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/ascii",
+      "tags": [
+        "text",
+        "numbers",
+        "ascii",
+        "parsing"
+      ],
+      "usage": "use stack_ascii::push_decimal_u32;\nlet (value, ok) = push_decimal_u32(4, 50); // 42, true"
+    },
+    "attest": {
+      "summary": "Check a passkey registration that the new key has signed itself (WebAuthn self attestation, format packed).",
+      "tags": [
+        "cryptography",
+        "passkey",
+        "webauthn",
+        "fido2",
+        "registration",
+        "attestation",
+        "signature"
+      ],
+      "usage": "use stack_attest::verify;\nuse stack_enroll::Algorithms;\nuse stack_passkey::Policy;\nlet policy = Policy::new(b\"example.org\", b\"https://example.org\");\nlet Ok(found) = verify(&policy, Algorithms::all(), &challenge, client_data, attestation_object) else { return false; };\n// Store it if nobody has found.credential_id yet. A server that also takes the format none has only what none gives.",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/attest"
+    },
+    "base32": {
+      "summary": "Encode and decode Base32 with a proved round trip. A lenient decoder reads secrets that a person typed.",
+      "tags": [
+        "encoding",
+        "base32",
+        "text",
+        "rfc4648"
+      ],
+      "usage": "use stack_base32::decode_lenient;\n// The secret of an authenticator app, with or without spaces.\nlet (size, ok) = decode_lenient(typed, &mut key);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/base32"
+    },
+    "base64": {
+      "summary": "Encode and decode standard padded Base64 (RFC 4648) in caller-owned buffers. A failed call leaves the buffer unchanged.",
+      "tags": [
+        "base64",
+        "encoding",
+        "decoding",
+        "rfc4648",
+        "text"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/base64",
+      "usage": "use stack_base64::encode;\nlet mut text = [0u8; 8];\nlet (n, ok) = encode(b\"foobar\", &mut text); // (8, true), text is \"Zm9vYmFy\""
+    },
+    "binary": {
+      "summary": "Read or write 16-bit and 32-bit words in either byte order. A short write leaves the buffer unchanged.",
+      "tags": [
+        "networking",
+        "protocols",
+        "parsing",
+        "endianness",
+        "packet"
+      ],
+      "usage": "use stack_binary::read_u16_be;\nlet packet = [0x12u8, 0x34];\nlet (next, value, ok) = read_u16_be(&packet, 0);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/binary"
+    },
+    "bits": {
+      "summary": "Align a u32 to a power of two, read or change one bit, or extract and insert a bit field. A flag reports a call that failed.",
+      "tags": [
+        "bits",
+        "bit-manipulation",
+        "alignment",
+        "bitfield",
+        "mask"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/bits",
+      "usage": "use stack_bits::extract_bits;\nlet (field, ok) = extract_bits(0xabcd, 4, 8); // (0xbc, true)"
+    },
+    "blake2b": {
+      "summary": "BLAKE2b of a message or a file in pieces, with or without a key, proved equal to RFC 7693.",
+      "tags": [
+        "cryptography",
+        "hash",
+        "blake2b",
+        "mac",
+        "digest"
+      ],
+      "usage": "use stack_blake2b::blake2b512;\nlet digest = blake2b512(b\"abc\"); // ba80a53f ... d4009923",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/blake2b"
+    },
+    "blake2s": {
+      "summary": "BLAKE2s of a message, with or without a key, whole or in pieces, proved equal to RFC 7693.",
+      "tags": [
+        "cryptography",
+        "hash",
+        "blake2",
+        "mac",
+        "digest"
+      ],
+      "usage": "use stack_blake2s::blake2s256;\nlet digest = blake2s256(b\"abc\"); // 508c5e8c ... 86675982",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/blake2s"
+    },
+    "botauth": {
+      "summary": "Check which bot or agent sent a request (Web Bot Auth), with the key directory that you fetched.",
+      "tags": [
+        "cryptography",
+        "signatures",
+        "http",
+        "web-bot-auth",
+        "agents",
+        "bots",
+        "ed25519"
+      ],
+      "usage": "use stack_botauth::{Directory, Forms, check, claim};\nlet said = claim(&forms, label, signature_agent, signature_input)?;\n// Fetch https://, said.host, said.path. Then check(&directory, ...) with your own host name as \"@authority\".",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/botauth"
+    },
+    "bytes": {
+      "summary": "Encode and decode unsigned 16-bit words from individual bytes in wire order.",
+      "tags": [
+        "encoding",
+        "protocols",
+        "network",
+        "packet"
+      ],
+      "usage": "use stack_bytes::read_be;\nlet port = read_be(0x01, 0xbb);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/bytes"
+    },
+    "calendar": {
+      "summary": "Convert Gregorian dates to day numbers and back, and find weekdays, leap years and month lengths. Day numbers cover years 1 to 400000.",
+      "tags": [
+        "calendar",
+        "dates",
+        "gregorian",
+        "leap-year",
+        "weekday"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/calendar",
+      "usage": "use stack_calendar::days_from_civil;\nlet (number, valid) = days_from_civil(2024, 2, 29); // (738945, true)"
+    },
+    "cbor": {
+      "summary": "Read and write deterministic CBOR of RFC 8949, without allocation.",
+      "tags": [
+        "cbor",
+        "parsing",
+        "serialization",
+        "binary",
+        "passkeys",
+        "cose"
+      ],
+      "usage": "use stack_cbor::parse;\nlet key = parse(text)?;\nlet x = key.get_int(-2)?.as_bytes()?;",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/cbor"
+    },
+    "chacha20": {
+      "summary": "The ChaCha20 stream cipher of RFC 8439, with a lemma that decryption gives the message back.",
+      "tags": [
+        "cryptography",
+        "cipher",
+        "chacha20",
+        "encryption",
+        "rfc8439"
+      ],
+      "usage": "use stack_chacha20::xor_stream;\n// Encrypts in place. The same call decrypts. Never reuse a nonce.\nlet done = xor_stream(&key, 1, &nonce, &mut data);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/chacha20"
+    },
+    "checkpoint": {
+      "summary": "Check an entry of a signed public log end to end: the log's signature, its checkpoint and the path to its root. Tested on a real entry of Go's checksum database.",
+      "tags": [
+        "cryptography",
+        "transparency",
+        "merkle",
+        "signature",
+        "log"
+      ],
+      "usage": "use stack_checkpoint::{parse_key, verify_entry};\nlet Some(key) = parse_key(key_text) else { return false; };\nverify_entry(&key, origin, note, entry, index, path)",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/checkpoint"
+    },
+    "checksum": {
+      "summary": "Compute Adler-32, Fletcher-16 or the Internet checksum of RFC 1071 over a byte slice, whole or in pieces.",
+      "tags": [
+        "checksum",
+        "adler32",
+        "fletcher16",
+        "internet-checksum",
+        "networking",
+        "protocols"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/checksum",
+      "usage": "use stack_checksum::adler32;\nlet sum = adler32(b\"Wikipedia\"); // 0x11e60398"
+    },
+    "cose": {
+      "summary": "Make and check signed COSE_Sign1 messages of RFC 9052 with Ed25519 or ECDSA on P-256.",
+      "tags": [
+        "cryptography",
+        "signatures",
+        "cose",
+        "cbor",
+        "ed25519",
+        "p256",
+        "rfc9052"
+      ],
+      "usage": "use stack_cose::{Context, Form, verify_ed25519};\nlet context = Context { form: Form::Tagged, external: b\"example.org/v1/order\", understood: &[] };\nlet it = verify_ed25519(&key, message, None, context, &mut work)?;",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/cose"
+    },
+    "crc": {
+      "summary": "Compute CRC-32 or CRC-16/CCITT-FALSE over a byte slice, whole or in pieces. CRC-32 also has a 16-entry table version.",
+      "tags": [
+        "crc",
+        "crc32",
+        "crc16",
+        "ccitt",
+        "checksum",
+        "zlib"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/crc",
+      "usage": "use stack_crc::crc32;\nlet check = crc32(b\"123456789\"); // 0xCBF43926"
+    },
+    "cwt": {
+      "summary": "Make and check CBOR Web Tokens (RFC 8392) with Ed25519 or ES256: signature, header, dates, issuer and audience.",
+      "tags": [
+        "cryptography",
+        "token",
+        "cwt",
+        "cose",
+        "cbor",
+        "ed25519",
+        "es256",
+        "rfc8392"
+      ],
+      "usage": "use stack_cwt::{Policy, verify_es256};\nlet policy = Policy::new(Some(b\"https://login.example\"), Some(b\"my-api\"));\nlet mut work = [0u8; 512];\nlet Ok(claims) = verify_es256(&public_key, token, &policy, now, &mut work) else { return false; };\n// claims.subject is the user. To make a token, see NewClaims::until and sign_es256.",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/cwt"
+    },
+    "digest": {
+      "summary": "Check and write the HTTP fields Content-Digest and Repr-Digest of RFC 9530 with SHA-256 and SHA-512.",
+      "tags": [
+        "http",
+        "hash",
+        "integrity",
+        "sha256",
+        "sha512",
+        "rfc9530"
+      ],
+      "usage": "use stack_digest::check;\nif check(content_digest, body).is_err() { return false; }",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/digest"
+    },
+    "ed25519": {
+      "summary": "Ed25519 public keys, signatures and verification, proved equal to the procedure of RFC 8032.",
+      "tags": [
+        "cryptography",
+        "signature",
+        "ed25519",
+        "authentication",
+        "rfc8032"
+      ],
+      "usage": "use stack_ed25519::{public_key, sign, verify};\nlet public = public_key(&seed); // 32 random bytes, kept secret\nlet signature = sign(&seed, message);\nlet ok = verify(&public, message, &signature);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/ed25519"
+    },
+    "enroll": {
+      "summary": "Check the registration of a passkey (WebAuthn, attestation none) and get the key and credential id to store.",
+      "tags": [
+        "cryptography",
+        "passkey",
+        "webauthn",
+        "fido2",
+        "registration",
+        "authentication",
+        "cbor"
+      ],
+      "usage": "use stack_enroll::{Algorithms, verify};\nuse stack_passkey::Policy;\nlet policy = Policy::new(b\"example.org\", b\"https://example.org\");\nlet Ok(found) = verify(&policy, Algorithms::all(), &challenge, client_data, attestation_object) else { return false; };\n// Store it if nobody has found.credential_id yet.",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/enroll"
+    },
+    "frames": {
+      "summary": "Read or write a two-byte length header. Tell a split frame from an oversized or truncated payload.",
+      "tags": [
+        "streaming",
+        "packet",
+        "networking",
+        "framing",
+        "protocols"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/frames",
+      "usage": "use stack_frames::read_frame;\nlet data = [0u8, 2, 65, 66];\nlet (next, size, status) = read_frame(&data, 0, 64, false); // (4, 2, COMPLETE)"
+    },
+    "hex": {
+      "summary": "Write bytes as lowercase hex text or read hex text of either case into a caller-owned buffer. A failed call leaves the buffer unchanged.",
+      "tags": [
+        "hex",
+        "hexadecimal",
+        "encoding",
+        "decoding",
+        "text",
+        "parsing"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/hex",
+      "usage": "use stack_hex::encode;\nlet mut text = [0u8; 4];\nlet (digits, fits) = encode(&[0xde, 0xad], &mut text); // (4, true), text is \"dead\""
+    },
+    "hkdf": {
+      "summary": "Derive keys with HKDF-SHA-256 of RFC 5869, extract and expand.",
+      "tags": [
+        "cryptography",
+        "kdf",
+        "hkdf",
+        "key-derivation",
+        "sha256"
+      ],
+      "usage": "use stack_hkdf::{expand, extract};\nlet prk = extract(salt, secret);\nlet done = expand(&prk, b\"session key\", &mut key);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/hkdf"
+    },
+    "hkdf512": {
+      "summary": "Derive keys with HKDF of RFC 5869, with SHA-512 or SHA-384.",
+      "tags": [
+        "cryptography",
+        "kdf",
+        "hkdf",
+        "key-derivation",
+        "sha512",
+        "sha384"
+      ],
+      "usage": "use stack_hkdf512::{expand_sha512, extract_sha512};\nlet prk = extract_sha512(salt, secret);\nlet done = expand_sha512(&prk, b\"session key\", &mut key);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/hkdf512"
+    },
+    "hmac": {
+      "summary": "HMAC-SHA-256 of RFC 2104, whole or in pieces, and a check that compares whole tags.",
+      "tags": [
+        "cryptography",
+        "mac",
+        "hmac",
+        "sha256",
+        "authentication"
+      ],
+      "usage": "use stack_hmac::{hmac_sha256, verify};\nlet tag = hmac_sha256(key, message);\nlet ok = verify(key, message, &tag);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/hmac"
+    },
+    "hmac512": {
+      "summary": "Make and check HMAC-SHA-512 and HMAC-SHA-384 tags.",
+      "tags": [
+        "cryptography",
+        "mac",
+        "hmac",
+        "sha512",
+        "sha384",
+        "authentication"
+      ],
+      "usage": "use stack_hmac512::{hmac_sha512, verify_sha512};\nlet tag = hmac_sha512(&key, message);\nlet right = verify_sha512(&key, message, &tag);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/hmac512"
+    },
+    "hpke": {
+      "summary": "Encrypt to a public key with HPKE (RFC 9180), with X25519 and ChaCha20-Poly1305, in base mode and with a shared key.",
+      "tags": [
+        "cryptography",
+        "encryption",
+        "hpke",
+        "public-key",
+        "rfc9180"
+      ],
+      "usage": "use stack_hpke::{open_base, seal_base};\n// ephemeral: 32 fresh random bytes for every message\nlet Some((enc, tag)) = seal_base(&ephemeral, &public, info, aad, data) else { return false; };\nlet ok = open_base(&enc, &secret, info, aad, data, &tag);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/hpke"
+    },
+    "hpkep256": {
+      "summary": "Encrypt to a P-256 public key with HPKE (RFC 9180), with AES-128-GCM or ChaCha20-Poly1305. The round trip is proved.",
+      "tags": [
+        "cryptography",
+        "hpke",
+        "encryption",
+        "public-key",
+        "p256",
+        "rfc9180"
+      ],
+      "usage": "use stack_hpkep256::{Aead, open_base, seal_base};\n// 32 fresh random bytes for every message. `data` is encrypted in place.\nlet Ok((enc, tag)) = seal_base(Aead::Aes128Gcm, &ephemeral, &public, b\"my app v1\", aad, data) else { return false; };\n// The receiver:\nlet Ok(_) = open_base(Aead::Aes128Gcm, &enc, &secret, b\"my app v1\", aad, data, &tag) else { return false; };",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/hpkep256"
+    },
+    "httpsig": {
+      "summary": "Check and make HTTP Message Signatures of RFC 9421 with Ed25519, for requests from bots and agents.",
+      "tags": [
+        "cryptography",
+        "signatures",
+        "http",
+        "ed25519",
+        "rfc9421",
+        "web-bot-auth",
+        "agents"
+      ],
+      "usage": "use stack_httpsig::{Component, verify};\nlet said = verify(&key, b\"sig1\", signature_input, signature, &components, now, 300, 5, &mut work, &mut covered);\n// Use component i only if covered[i] is true.",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/httpsig"
+    },
+    "inverse": {
+      "summary": "Compute a modular inverse for u32 or u64. It is proved correct and unique, and reported absent only when none exists.",
+      "tags": [
+        "math",
+        "number-theory",
+        "modular-inverse",
+        "modular-arithmetic",
+        "euclid"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/inverse",
+      "usage": "use stack_inverse::mod_inverse_u32;\nlet (inverse, found) = mod_inverse_u32(3, 7); // (5, true)"
+    },
+    "json": {
+      "summary": "Read JSON strictly: accept a text exactly if the grammar of RFC 8259 does, and find members without allocating.",
+      "tags": [
+        "json",
+        "parser",
+        "parsing",
+        "rfc8259"
+      ],
+      "usage": "use stack_json::{parse, Lookup};\nlet Some(value) = parse(text) else { return None; };\nlet Lookup::One(age) = value.get(b\"age\") else { return None; };\nage.as_u64()",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/json"
+    },
+    "jwk": {
+      "summary": "Find the Ed25519 or P-256 public key for a token in the JSON Web Key Set that a login server publishes.",
+      "tags": [
+        "cryptography",
+        "token",
+        "jwk",
+        "jwks",
+        "jwt",
+        "keys",
+        "login"
+      ],
+      "usage": "use stack_jwk::find_ed25519;\nlet Ok(key) = find_ed25519(key_set, key_id) else { return None; };\n// key is the public key for stack_jwt::verify_ed25519.",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/jwk"
+    },
+    "jws": {
+      "summary": "Sign and check compact tokens (RFC 7515) with HS256, ES256 or Ed25519. The caller picks the algorithm, and not the token.",
+      "tags": [
+        "cryptography",
+        "signature",
+        "token",
+        "jws",
+        "jwt",
+        "hs256",
+        "es256",
+        "eddsa"
+      ],
+      "usage": "use stack_jws::verify_hs256;\nlet Some(size) = verify_hs256(key, header, token, &mut out) else { return false; };\n// out[..size] is the payload.",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/jws"
+    },
+    "jwt": {
+      "summary": "Check JSON Web Tokens signed with HS256, ES256 or Ed25519: signature, header, dates, issuer and audience.",
+      "tags": [
+        "cryptography",
+        "token",
+        "jwt",
+        "authentication",
+        "login",
+        "hs256",
+        "es256",
+        "eddsa"
+      ],
+      "usage": "use stack_jwt::{verify_hs256, Policy};\nlet policy = Policy::new(Some(b\"https://login.example\"), Some(b\"my-api\"));\nlet Ok(claims) = verify_hs256(key, token, &policy, now, &mut out) else { return false; };\n// out[..claims.length] is the payload.",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/jwt"
+    },
+    "linear": {
+      "summary": "Dot products, cross products, lengths and normalization for 2D and 3D vectors, with a 2D length that rounds once.",
+      "tags": [
+        "geometry",
+        "vectors",
+        "math",
+        "graphics"
+      ],
+      "usage": "use stack_linear::normalize2_f32;\nlet point = (f32::from_bits(0x40400000), f32::from_bits(0x40800000));\nlet direction = normalize2_f32(point); // (3, 4) / 5",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/linear"
+    },
+    "math": {
+      "summary": "Compute reciprocal square roots with IEEE edge cases or try the two-step f32 approximation.",
+      "tags": [
+        "numerics",
+        "floats",
+        "inverse-sqrt",
+        "math"
+      ],
+      "usage": "use stack_math::rsqrt_f32;\nlet four = f32::from_bits(0x40800000);\nlet half = rsqrt_f32(four);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/math"
+    },
+    "matrix": {
+      "summary": "Transform 2D vectors with 2×2 matrices. Compose transforms, transpose entries or compute the determinant.",
+      "tags": [
+        "graphics",
+        "vectors",
+        "math",
+        "transforms",
+        "matrix"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/matrix",
+      "usage": "use stack_matrix::transpose2_f32;\nlet m: (f32, f32, f32, f32) = (1.0, 2.0, 3.0, 4.0);\nlet transposed = transpose2_f32(m); // (1, 3, 2, 4)"
+    },
+    "merkle": {
+      "summary": "Check that an entry is in a public log and that the log only grew, as RFC 9162 defines it. A wrong proof that passed would give two strings with the same SHA-256.",
+      "tags": [
+        "cryptography",
+        "merkle",
+        "transparency",
+        "log",
+        "verification"
+      ],
+      "usage": "use stack_merkle::{leaf_hash, verify_inclusion};\nlet leaf = leaf_hash(entry);\nif !verify_inclusion(&leaf, index, size, path, &root) { return false; }",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/merkle"
+    },
+    "minisig": {
+      "summary": "Read minisign keys, also with a password, check a download's signature and trusted comment, and sign files.",
+      "tags": [
+        "cryptography",
+        "signature",
+        "minisign",
+        "verification",
+        "download",
+        "signing",
+        "password"
+      ],
+      "usage": "use stack_minisig::{parse_key, parse_signature, verified_comment};\nlet Some(key) = parse_key(key_text) else { return false; };\nlet Some(signature) = parse_signature(signature_text) else { return false; };\nlet comment = verified_comment(&key, &signature, &digest); // None: do not use the file",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/minisig"
+    },
+    "mldsa": {
+      "summary": "Check post-quantum ML-DSA signatures (FIPS 204) with parameter sets 44, 65 and 87. It does not sign.",
+      "tags": [
+        "cryptography",
+        "signature",
+        "post-quantum",
+        "ml-dsa",
+        "fips-204",
+        "dilithium",
+        "verification"
+      ],
+      "usage": "use stack_mldsa::verify_65;\nverify_65(&public_key, message, context, &signature)",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/mldsa"
+    },
+    "mlkem": {
+      "summary": "Agree on a secret with post-quantum ML-KEM-768 (FIPS 203): make keys, encapsulate and decapsulate.",
+      "tags": [
+        "cryptography",
+        "post-quantum",
+        "ml-kem",
+        "fips-203",
+        "kyber",
+        "key-exchange"
+      ],
+      "usage": "use stack_mlkem::{decapsulate, encapsulate};\nlet mut ct = [0u8; 1088];\nlet Some(key) = encapsulate(&ek, &m, &mut ct) else { return false; }; // m is 32 fresh random bytes\nlet Some(same) = decapsulate(&dk, &ct) else { return false; };",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/mlkem"
+    },
+    "numbers": {
+      "summary": "Compute the gcd or lcm of machine words. Other crates can import its lemmas on gcd, lcm, coprime numbers and Bezout's identity.",
+      "tags": [
+        "math",
+        "number-theory",
+        "gcd",
+        "lcm",
+        "lemmas",
+        "bezout"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/numbers",
+      "usage": "use stack_numbers::gcd_u64;\nlet g = gcd_u64(48, 180); // 12"
+    },
+    "otp": {
+      "summary": "Make and check the login codes of authenticator apps (HOTP and TOTP). A code is accepted exactly when it is right for a step in the window that is later than the last one used.",
+      "tags": [
+        "cryptography",
+        "totp",
+        "hotp",
+        "2fa",
+        "login"
+      ],
+      "usage": "use stack_otp::{Hash, read_code, verify_totp};\nlet Some(code) = read_code(typed, 6) else { return None; };\n// Store the returned step, and pass it as `last_used` the next time. Limit the attempts.\nverify_totp(Hash::Sha1, key, code, unix_time, 30, 6, 1, last_used)",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/otp"
+    },
+    "p256": {
+      "summary": "Check ECDSA signatures on P-256 with SHA-256, and read uncompressed keys and DER signatures. It does not sign.",
+      "tags": [
+        "cryptography",
+        "signature",
+        "ecdsa",
+        "p256",
+        "es256",
+        "secp256r1",
+        "verification"
+      ],
+      "usage": "use stack_p256::{decode_uncompressed, verify};\nlet Some(key) = decode_uncompressed(key_bytes) else { return false; };\nverify(&key, message, &signature)",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/p256"
+    },
+    "p256ct": {
+      "summary": "The multiplication of curve points by a secret number that p256sign and p256dh share, with the group law of P-256 proved.",
+      "tags": [
+        "cryptography",
+        "p-256",
+        "elliptic-curve",
+        "building-block"
+      ],
+      "usage": "use stack_p256ct::{in_range, read_number};\n// Can these 32 random bytes be a secret? To sign use p256sign, and to agree on a key p256dh.\nlet usable = in_range(&read_number(&random, 0));",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/p256ct"
+    },
+    "p256dh": {
+      "summary": "Agree on a shared secret with P-256 (ECDH). Both sides are proved to get the same one.",
+      "tags": [
+        "cryptography",
+        "key-agreement",
+        "ecdh",
+        "p-256"
+      ],
+      "usage": "use stack_p256dh::shared_secret;\nlet Some(shared) = shared_secret(&my_secret, their_key) else { return None; };\n// Put shared and both public keys through hkdf. Do not use shared itself as a key.",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/p256dh"
+    },
+    "p256sign": {
+      "summary": "Make ECDSA signatures on P-256 (ES256) and public keys. p256 is proved to accept each signature.",
+      "tags": [
+        "cryptography",
+        "signatures",
+        "ecdsa",
+        "es256",
+        "p-256"
+      ],
+      "usage": "use stack_p256sign::sign;\nlet Some(signature) = sign(&secret, message) else { return None; };\n// Before you send it, check it with stack_p256::verify and the public key that you stored.",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/p256sign"
+    },
+    "paseto": {
+      "summary": "Make and check PASETO version 4 tokens, signed with Ed25519 or encrypted. Your program reads the claims.",
+      "tags": [
+        "cryptography",
+        "token",
+        "paseto",
+        "authentication",
+        "login",
+        "ed25519",
+        "xchacha20"
+      ],
+      "usage": "use stack_paseto::{PublicKey, verify_public};\nlet Some(size) = verify_public(&PublicKey::from_bytes(key), token, footer, implicit, &mut work, &mut out) else { return false; };\n// out[..size] is the message. Now check its expiry, audience and issuer.",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/paseto"
+    },
+    "passkey": {
+      "summary": "Check a passkey login (WebAuthn) with a P-256 or Ed25519 key: challenge, origin, site, flags and signature.",
+      "tags": [
+        "cryptography",
+        "passkey",
+        "webauthn",
+        "fido2",
+        "authentication",
+        "login",
+        "signature"
+      ],
+      "usage": "use stack_passkey::{Policy, verify};\nlet policy = Policy::new(b\"example.org\", b\"https://example.org\");\nlet Ok(login) = verify(&record.key, &policy, &challenge, record.sign_count, authenticator_data, client_data, signature) else { return false; };\n// Use each challenge once. Store login.sign_count.",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/passkey"
+    },
+    "phc": {
+      "summary": "Make and check the $argon2id$ strings that login servers store for passwords.",
+      "tags": [
+        "cryptography",
+        "password",
+        "argon2",
+        "hashing",
+        "login"
+      ],
+      "usage": "use stack_phc::{verify, Settings, Verdict};\nlet limits = Settings { memory_kib: 65536, passes: 3, lanes: 4 };\nverify(password, stored, limits, &mut memory) == Verdict::Right",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/phc"
+    },
+    "poly1305": {
+      "summary": "The Poly1305 one-time authenticator of RFC 8439, whole or in blocks.",
+      "tags": [
+        "cryptography",
+        "mac",
+        "poly1305",
+        "authentication",
+        "rfc8439"
+      ],
+      "usage": "use stack_poly1305::poly1305;\nlet tag = poly1305(&one_time_key, message); // one key, one message",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/poly1305"
+    },
+    "queue": {
+      "summary": "Store bytes in a fixed-size circular queue. Push, pop or inspect a byte without allocating storage.",
+      "tags": [
+        "queue",
+        "buffers",
+        "fifo",
+        "streaming",
+        "ring-buffer"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/queue",
+      "usage": "use stack_queue::peek_byte;\nlet storage = [66u8, 67, 65];\nlet (front, found) = peek_byte(&storage, 2, 3, 0); // (65, true)"
+    },
+    "rle": {
+      "summary": "Read and write byte runs using a count and a value. Reject incomplete records and zero counts.",
+      "tags": [
+        "compression",
+        "encoding",
+        "bytes",
+        "run-length",
+        "rle"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/rle",
+      "usage": "use stack_rle::read_run;\nlet encoded = [3u8, 65];\nlet (next, count, value, ok) = read_run(&encoded, 0); // (2, 3, 65, true)"
+    },
+    "scrypt": {
+      "summary": "Turn a password into a key with scrypt or PBKDF2-HMAC-SHA-256, proved equal to RFC 7914 and RFC 8018, in memory that you bring.",
+      "tags": [
+        "cryptography",
+        "password",
+        "kdf",
+        "scrypt",
+        "pbkdf2"
+      ],
+      "usage": "use stack_scrypt::{memory_words, scrypt};\n// `memory` needs memory_words(n, r, p) words. This is 1 MiB, which is low for new passwords.\nlet ok = scrypt(password, salt, 1024, 8, 1, &mut memory, &mut key);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/scrypt"
+    },
+    "sha256": {
+      "summary": "SHA-256 of a message, whole or in pieces, proved equal to FIPS 180-4.",
+      "tags": [
+        "cryptography",
+        "hash",
+        "sha256",
+        "digest",
+        "integrity"
+      ],
+      "usage": "use stack_sha256::sha256;\nlet digest = sha256(b\"abc\"); // ba7816bf ... f20015ad",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/sha256"
+    },
+    "sha3": {
+      "summary": "SHA3-256, SHA3-512, and SHAKE128 and SHAKE256 with output of any length, proved equal to FIPS 202.",
+      "tags": [
+        "cryptography",
+        "hash",
+        "sha3",
+        "shake",
+        "keccak"
+      ],
+      "usage": "use stack_sha3::sha3_256;\nlet digest = sha3_256(b\"abc\"); // 3a985da7 ... 11431532",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/sha3"
+    },
+    "sha512": {
+      "summary": "SHA-512 and SHA-384 of a message, whole or in pieces, proved equal to FIPS 180-4.",
+      "tags": [
+        "cryptography",
+        "hash",
+        "sha512",
+        "sha384",
+        "digest"
+      ],
+      "usage": "use stack_sha512::sha512;\nlet digest = sha512(b\"abc\"); // ddaf35a1 ... a54ca49f",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/sha512"
+    },
+    "shamir": {
+      "summary": "Split a secret into shares: any k give it back, and fewer fit every possible secret equally well. Both are proved.",
+      "tags": [
+        "cryptography",
+        "secret-sharing",
+        "shamir",
+        "backup",
+        "key"
+      ],
+      "usage": "use stack_shamir::{combine, share};\n// Threshold 2. `random` holds one fresh random byte for each byte of the secret.\nlet ok = share(&secret, &random, 2, 1, &mut first) && share(&secret, &random, 2, 2, &mut second);\nlet ok = combine(&[1, 2], &rows, &mut back); // `rows` is first, then second",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/shamir"
+    },
+    "siphash": {
+      "summary": "SipHash-2-4 and SipHash-1-3 of a message under a 128-bit key.",
+      "tags": [
+        "cryptography",
+        "hash",
+        "siphash",
+        "hash-table",
+        "prf"
+      ],
+      "usage": "use stack_siphash::siphash24;\nlet hash = siphash24(&key, name);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/siphash"
+    },
+    "slip": {
+      "summary": "Write or read one SLIP frame (RFC 1055). A read tells a complete frame from a missing END, a bad escape or a short output.",
+      "tags": [
+        "slip",
+        "framing",
+        "serial",
+        "byte-stuffing",
+        "rfc1055",
+        "protocols"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/slip",
+      "usage": "use stack_slip::encode;\nlet mut wire = [0u8; 3];\nlet (written, ok) = encode(&[0xc0], &mut wire); // (3, true), wire is db dc c0"
+    },
+    "spans": {
+      "summary": "Take a complete byte range, clip it to bounds, find the end of strided rows, or keep the original cursor on short input.",
+      "tags": [
+        "buffers",
+        "ranges",
+        "parsing"
+      ],
+      "usage": "use stack_spans::take_exact;\nlet (next, consumed) = take_exact(0, 4, 8);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/spans"
+    },
+    "sshsig": {
+      "summary": "Check and make SSH signatures, as ssh-keygen -Y and git commit -S do, for ssh-ed25519 keys.",
+      "tags": [
+        "cryptography",
+        "signature",
+        "ssh",
+        "git",
+        "verification",
+        "signing"
+      ],
+      "usage": "use stack_sshsig::{parse_public_key, verify};\nlet Some(key) = parse_public_key(key_line) else { return false; };\nverify(&key, b\"file\", message, signature_file)",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/sshsig"
+    },
+    "tagcmp": {
+      "summary": "Compare two authentication tags without an early exit.",
+      "tags": [
+        "cryptography",
+        "constant-time",
+        "comparison",
+        "mac",
+        "tag"
+      ],
+      "usage": "use stack_tagcmp::equal32;\nlet ok = equal32(&received, &expected);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/tagcmp"
+    },
+    "text": {
+      "summary": "Decode a UTF-8 scalar, find a delimiter or consume a prefix. A failed read preserves the starting offset.",
+      "tags": [
+        "parsing",
+        "delimiter",
+        "bytes",
+        "prefix",
+        "search",
+        "utf8",
+        "unicode"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/text",
+      "usage": "use stack_text::find_byte;\nlet field = [65u8, 44, 66];\nlet (comma, found) = find_byte(&field, 0, 3, 44); // (1, true)"
+    },
+    "varint": {
+      "summary": "Read or write unsigned LEB128 varints for u32 and u64 at a cursor. A failed call returns the cursor it was given and changes nothing.",
+      "tags": [
+        "varint",
+        "leb128",
+        "protobuf",
+        "encoding",
+        "parsing",
+        "protocols"
+      ],
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/varint",
+      "usage": "use stack_varint::read_u32;\nlet wire = [0xacu8, 0x02];\nlet (next, value, ok) = read_u32(&wire, 0); // (2, 300, true)"
+    },
+    "webhook": {
+      "summary": "Check that a webhook from GitHub, Stripe or Standard Webhooks is signed with your secret and recent.",
+      "tags": [
+        "cryptography",
+        "webhook",
+        "signature",
+        "hmac",
+        "github",
+        "stripe",
+        "authentication"
+      ],
+      "usage": "use stack_webhook::{TOLERANCE, verify_stripe};\nlet Ok(time) = verify_stripe(secret, header, body, now, TOLERANCE) else { return false; };\n// Pass the raw bytes of the body. For GitHub: verify_github(secret, header, body).",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/webhook"
+    },
+    "webpush": {
+      "summary": "Encrypt browser notifications (RFC 8291) and make the signed VAPID token (RFC 8292) that goes with them.",
+      "tags": [
+        "cryptography",
+        "web-push",
+        "vapid",
+        "notifications",
+        "browser",
+        "http"
+      ],
+      "usage": "use stack_webpush::{Fresh, Subscription, seal, vapid};\nlet to = Subscription { public_key: &p256dh, auth_secret: &auth };\nlet fresh = Fresh { secret: new_secret, salt: new_salt }; // new random bytes for each message\nlet size = seal(&to, fresh, text, padding, &mut body)?;\nlet length = vapid(&signing_secret, endpoint, b\"mailto:push@example.com\", now, now + 43200, &mut field)?;",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/webpush"
+    },
+    "x25519": {
+      "summary": "X25519 key exchange, proved equal to the procedure of RFC 7748 for every key.",
+      "tags": [
+        "cryptography",
+        "key-exchange",
+        "x25519",
+        "diffie-hellman",
+        "rfc7748"
+      ],
+      "usage": "use stack_x25519::{shared_secret, x25519_base};\nlet my_public = x25519_base(&my_secret);\nlet (shared, is_zero) = shared_secret(&my_secret, &their_public);",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/x25519"
+    },
+    "xwing": {
+      "summary": "Agree on a secret with X25519 and ML-KEM-768 together, by version 11 of the X-Wing draft.",
+      "tags": [
+        "cryptography",
+        "post-quantum",
+        "x-wing",
+        "hybrid",
+        "ml-kem",
+        "x25519",
+        "key-exchange"
+      ],
+      "usage": "use stack_xwing::{decapsulate, encapsulate};\nlet mut ct = [0u8; 1120];\nlet Some(secret) = encapsulate(&public, &randomness, &mut ct) else { return false; }; // 64 fresh random bytes\nlet Some(same) = decapsulate(&seed, &ct) else { return false; };",
+      "docs": "https://github.com/rattle-stack/core/tree/v0.23.0/xwing"
+    }
+  }
+}
