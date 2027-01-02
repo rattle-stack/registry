@@ -19,7 +19,7 @@ In a Python 3.11+ virtual environment, try a packet reader without installing a 
 python3 -m pip install "rattle-init==0.20.0"
 rattle-stack search packet
 rattle-stack show core-binary
-rattle-stack new packets --with core-binary@0.24.0
+rattle-stack new packets --with core-binary@0.23.0
 cd packets
 rattle-stack why bytes
 rattle-stack audit
